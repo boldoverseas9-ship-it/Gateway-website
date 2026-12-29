@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact Gateway Exports | Bulk commodity enquiries</title>
+<meta name="description" content="Send Gateway Exports a buying or supply enquiry for pulses, chana dal, rice, maize or grocery staples, or contact the team directly.">
+<meta property="og:title" content="Contact Gateway Exports | Bulk commodity enquiries">
+<meta property="og:description" content="Send Gateway Exports a buying or supply enquiry for pulses, chana dal, rice, maize or grocery staples, or contact the team directly.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="/stills/commodities.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#173B2C">
+<link rel="icon" href="/brand/icon.png" type="image/png">
+<link rel="apple-touch-icon" href="/brand/apple-touch-icon.png">
+</head>
+<body class="inner">
+<a class="skip" href="#main">Skip to the enquiry form</a>
+<!-- @header -->
+
+<main id="main" class="inner-main">
+  <section class="contact-wrap">
+    <aside class="contact-aside">
+      <p class="kicker">Contact us</p>
+      <h1>Bulk enquiry</h1>
+      <span class="gold-rule" aria-hidden="true"></span>
+      <p>For buyers and suppliers. Give us what you know now, and leave the rest blank.</p>
+      <ul class="contact-checklist" aria-label="Helpful details to include">
+        <li>Commodity and required specification</li>
+        <li>Quantity, with its unit</li>
+        <li>Delivery or supply location</li>
+        <li>Packing, labelling or tender schedule, if any</li>
+      </ul>
+      <!-- Direct email, WhatsApp and office address will be added in Step 5 once confirmed. -->
+      <div class="contact-aside-links">
+        <a class="txt" href="/products/">See the commodities</a>
+        <a class="txt" href="/global-trade/">International trade details</a>
+      </div>
+    </aside>
+
+    <div class="contact-sheet">
+      <div class="contact-sheet-head">
+        <h2>Enquiry details</h2>
+        <p>Required fields are commodity, company, your name and work email.</p>
+      </div>
+      <form data-enquiry novalidate>
+        <fieldset class="role"><legend>I want to</legend>
+          <label><input type="radio" name="role" value="buy" checked> Buy from Gateway</label>
+          <label><input type="radio" name="role" value="supply"> Supply to Gateway</label>
+        </fieldset>
+        <div class="f"><label for="commodity">Commodity</label>
+          <select id="commodity" name="commodity" required>
+            <option value="">Choose one</option>
+            <option>Chana dal</option>
+            <option>Pulses</option>
+            <option>Rice</option>
+            <option>Maize</option>
+            <option>Essential groceries</option>
+            <option>More than one</option>
+          </select>
+          <p class="err" id="commodity-e"></p>
+        </div>
+        <div class="f"><label for="quantity">Quantity, with unit <span>(optional)</span></label><input id="quantity" name="quantity" autocomplete="off"></div>
+        <div class="f"><label for="place"><span data-place>Delivery location</span> <span>(optional)</span></label><input id="place" name="place" autocomplete="off"></div>
+        <div class="f"><label for="company">Company</label><input id="company" name="company" autocomplete="organization" required><p class="err" id="company-e"></p></div>
+        <div class="f"><label for="name">Your name</label><input id="name" name="name" autocomplete="name" required><p class="err" id="name-e"></p></div>
+        <div class="f"><label for="email">Work email</label><input id="email" name="email" type="email" autocomplete="email" required><p class="err" id="email-e"></p></div>
+        <div class="f wide"><label for="message">Anything else <span>(optional)</span></label><textarea id="message" name="message" rows="5"></textarea></div>
+        <div class="wide send">
+          <button class="btn" type="submit">Send enquiry</button>
+          <p class="form-privacy">We use these details only to answer your enquiry.</p>
+          <p class="note" role="status" tabindex="-1"></p>
+        </div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<!-- @footer -->
+<script type="module" src="/src/inner.js"></script>
+</body>
+</html>
