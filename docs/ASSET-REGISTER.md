@@ -35,6 +35,29 @@ The logo on the truck was painted on afterwards, on this computer, by tracking t
 
 Reviewed on 12-frame sheets, not frame by frame. Known flaw: around the warehouse exit, the load on the hand truck smears for a moment.
 
+## Ship voyage (AI-generated, used from "How an order moves" to the footer)
+
+All made on Higgsfield on 2026-12-29, 76 credits in total: departure (one still, one clip, 18), first arrival (four stills, one clip, 28), and the ship coming in from the left (one clip, 30), which is what the page now plays. The scenes are illustrative and are captioned that way on the page.
+
+| File | What it is |
+|---|---|
+| `style-frames/originals/09-ship-departure-4k.png` | Master still, Nano Banana 3, 5440 x 3060, 2 credits. Never edited |
+| `style-frames/retouched/09-ship-departure-4k-ocean.png` | Approved copy: bluer water, invented lettering removed (`scripts/ship-water-grade.py`, on this computer) |
+| `style-frames/film-voyage/ship-voyage-silent.mp4` | Approved clip without sound, MiniMax H3, 2560 x 1440, 8 seconds, 16 credits. `ship-voyage-master.mp4` is the same clip as delivered |
+| `style-frames/retouched/08-dock-ocean.png` | Copy of the docked-ship still with matching blue water. Made on this computer, no credits; the homepage film still uses the original |
+| `style-frames/originals/10-...`, `11-...`, `12-...`, `13-arrival-...-4k.png` | Arrival stills as delivered, Nano Banana 3, 5440 x 3060, 2 credits each. 12 (docked) and 13 (approach) are the ones used; 10 also gave clear water for the empty port; 11 is unused |
+| `style-frames/film-voyage/ship-arrival-silent.mp4` | Arrival clip without sound, MiniMax H3, 2560 x 1440, 10 seconds, 20 credits. `ship-arrival-master.mp4` is the same clip as delivered |
+| `style-frames/retouched/12-arrival-docked-clean.png`, `12-arrival-tied-up.png`, `13-arrival-approach-clean.png` | Copies with invented lettering removed; the first also without ropes |
+| `style-frames/retouched/14-port-empty.png`, `13-ship-mask.png` | The port without a ship and the ship's outline. Used to make the open-ocean part on this computer, no credits |
+| `style-frames/film-voyage/ship-from-left-silent.mp4` | **In use.** Clip without sound, MiniMax H3, 2560 x 1440, 15 seconds, 30 credits. `ship-from-left-master.mp4` is the same clip as delivered |
+| `style-frames/retouched/15-ocean-blue-start.png`, `15-dock-blue-end.png`, `15-dock-blue-tied.png` | The clip's first and last pictures with bluer water, and the last one with ropes. Made on this computer, no credits |
+| `public/voyage/e78a9d16/wide`, `public/voyage/e78a9d16/small` | What the page plays: 193 pictures at 1600 px (9.0 MB) or 97 at 1200 px (2.3 MB), plus motion files (1.0 or 0.5 MB), fetched only when the visitor comes near. Built by `scripts/voyage-frames.py`; the earlier version by `scripts/voyage-frames-v1.py` |
+| `public/voyage/still.webp`, `arrived.webp` | Shown instead when motion is turned off |
+
+Known flaws of the clip in use: a few containers carry tiny invented markings while the ship is side-on, some foam lingers by the bow as it docks, and the ship berths without tugs.
+
+Known flaws of the earlier clips, not in use: the camera drifts slightly forward as it rises, two small foam patches linger near the bow wave, and the clip is a little softer than the still. In the arrival, the bow wave is larger than a slowing ship would make, and the ship turns in without tugs.
+
 Terms: Higgsfield's help centre says outputs may be used commercially (search summary read 2026-12-29). The full Terms of Use and MiniMax's own terms have not been read and must be before launch.
 
 The rows about `src/journey` and `public/frames` belong to the earlier 3D prototype, which the homepage no longer uses. No stock photographs or downloaded models are used. The film is illustrative and must not be captioned as Gateway's premises, vehicles or staff.

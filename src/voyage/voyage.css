@@ -1,0 +1,40 @@
+/* The ship leaves port and arrives. Plain page first; the scrolling version follows the homepage film's own mode. */
+.voyage { position: relative; background: var(--paper); color: var(--charcoal); }
+.voyage-stage, .voyage-run { display: none; }
+.voyage-still { padding: 0 var(--side) clamp(4rem, 8vw, 7rem); }
+.voyage-still img { display: block; width: 100%; height: auto; }
+.voyage-still img + img { margin-top: clamp(1rem, 2vw, 1.75rem); }
+.voyage-copy { display: grid; gap: .9rem; }
+.voyage-copy h2 { font-size: clamp(2.2rem, 3.6vw, 3.65rem); }
+.voyage-copy p:not(.mono-kicker) { max-width: 27rem; font-size: 1.12rem; line-height: 1.5; }
+.voyage-copy .acts { margin-top: .4rem; }
+
+.film[data-mode=film] ~ .voyage { background: var(--green); }
+.film[data-mode=film] ~ .voyage .voyage-still { display: none; }
+.film[data-mode=film] ~ .voyage .voyage-stage { display: block; position: sticky; top: 0; height: 100vh; height: 100lvh; overflow: hidden; background: linear-gradient(#cfd8df, #efe7da 37%, #a9bccb 38%, #2d5f8e); }
+/* the run sits over the pinned picture and gives it its scroll */
+.film[data-mode=film] ~ .voyage .voyage-run { display: block; position: relative; z-index: 2; height: 360vh; height: 360lvh; margin-top: -100vh; margin-top: -100lvh; }
+.voyage-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: 0; transition: opacity .4s; }
+.voyage-stage[data-ready] canvas { opacity: 1; }
+.voyage-stage::before { content: ""; position: absolute; z-index: 1; inset: 0; opacity: var(--say, 0); background: radial-gradient(ellipse 60% 52% at 10% 16%, rgb(245 241 231 / .74), rgb(245 241 231 / .4) 48%, transparent 100%); }
+.voyage-words { position: sticky; top: 0; height: 100vh; height: 100svh; }
+.voyage-words .voyage-copy { position: absolute; left: var(--side); top: calc(var(--bar) + clamp(1.5rem, 5vh, 3.5rem)); max-width: min(32rem, 40vw); opacity: 0; }
+.voyage-note { position: absolute; z-index: 2; right: var(--side); bottom: 1.1rem; margin: 0; font-size: .9rem; padding: .2rem .55rem; color: var(--ivory); background: rgb(12 30 50 / .55); }
+
+/* the enquiry comes in over the water, beside the docked ship */
+.film[data-mode=film] ~ .voyage .mono-enquire { z-index: 3; width: min(41rem, 52vw); margin: 0 0 0 var(--side); padding: clamp(1.75rem, 3vw, 2.75rem); display: block; background: var(--paper); border: 1px solid var(--rule); }
+.film[data-mode=film] ~ .voyage .mono-enquire-sheet { margin-top: 1.75rem; padding: 1.75rem 0 0; border: 0; border-top: 1px solid var(--rule); background: none; }
+/* the quay's shadow deepens into the footer */
+.film[data-mode=film] ~ .voyage::after { content: ""; position: relative; z-index: 2; display: block; height: 50vh; pointer-events: none; background: linear-gradient(transparent, rgb(23 59 44 / .5) 45%, rgb(23 59 44 / .9) 78%, var(--green)); }
+main:has(.film[data-mode=film]) ~ .site-footer { border-top: 0; margin-top: -1px; }
+
+@media (max-width: 47.99rem), (max-aspect-ratio: 95/100) {
+  /* Tall screens: words above, the picture in the lower part so the whole ship can be seen; its sky fades into the page */
+  .film[data-mode=film] ~ .voyage .voyage-stage { background: var(--ivory); }
+  .film[data-mode=film] ~ .voyage .voyage-run { height: 330vh; height: 330lvh; }
+  .voyage-words .voyage-copy { left: var(--gutter); right: var(--gutter); max-width: none; top: calc(var(--bar) + 1.5rem); }
+  .voyage-stage canvas { inset: auto 0 0; height: 74%; }
+  .voyage-stage::before { opacity: 1; inset: 25.4% 0 auto; height: 22.6%; background: linear-gradient(var(--ivory) 5%, rgb(245 241 231 / .55) 42%, transparent); }
+  .voyage-note { right: auto; left: var(--gutter); }
+  .film[data-mode=film] ~ .voyage .mono-enquire { width: auto; margin: 0; padding: 2.25rem var(--gutter) 2.5rem; border-width: 1px 0; }
+}
