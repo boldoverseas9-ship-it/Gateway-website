@@ -1,0 +1,17 @@
+{
+  "name": "gateway-exports-website",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --port 5180 --open",
+    "build": "vite build",
+    "preview": "vite preview --port 5181 --open"
+  },
+  "dependencies": {
+    "@fontsource-variable/anek-latin": "^6.0.1"
+  },
+  "devDependencies": {
+    "vite": "^8.4.6"
+  }
+}
