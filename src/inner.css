@@ -471,7 +471,7 @@
   display: grid;
   gap: 1.25rem;
 }
-.about-hero h1 { max-width: 15ch; }
+.about-hero h1 { max-width: 22ch; }
 .about-panorama { padding: 0 var(--side); }
 .about-panorama .parallax-frame { aspect-ratio: 16 / 9; }
 @media (min-width: 60rem) {

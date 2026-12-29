@@ -5,13 +5,16 @@ const NAV_ITEMS = [
   { id: 'about', label: 'About', href: '/about/' },
 ];
 
-const FOOTER_ITEMS = [
+const FOOTER_EXPLORE = [
   { id: 'products', label: 'Products', href: '/products/' },
   { id: 'business', label: 'Our business', href: '/business/' },
   { id: 'global-trade', label: 'Global trade', href: '/global-trade/' },
   { id: 'about', label: 'About', href: '/about/' },
-  { id: 'partnerships', label: 'Partnerships', href: '/partnerships/' },
-  { id: 'contact', label: 'Contact', href: '/contact/' },
+];
+
+const FOOTER_WORK = [
+  { id: 'partnerships', label: 'Institutional partnerships', href: '/partnerships/' },
+  { id: 'contact', label: 'Bulk enquiries', href: '/contact/' },
 ];
 
 function navLink(item, currentPage, extraClass = '') {
@@ -58,7 +61,8 @@ export function renderHeader(currentPage) {
 }
 
 export function renderFooter(currentPage) {
-  const links = FOOTER_ITEMS.map((item) => navLink(item, currentPage)).join('\n        ');
+  const exploreLinks = FOOTER_EXPLORE.map((item) => navLink(item, currentPage)).join('\n          ');
+  const workLinks = FOOTER_WORK.map((item) => navLink(item, currentPage)).join('\n          ');
   const reviewLine =
     currentPage === 'home'
       ? `\n    <p class="review">Draft for review. View it as <a href="?mode=film">film</a> or <a href="?mode=static">still page</a>.</p>`
@@ -69,9 +73,21 @@ export function renderFooter(currentPage) {
     <div class="footer-brand">
       <a class="sign" href="/"><img src="/brand/logo-light.webp" alt="Gateway Imports and Exports" width="482" height="160" loading="lazy"></a>
       <p class="footer-tagline">Connecting Agricultural Markets. Delivering Reliable Trade.</p>
+      <p class="footer-sub">Business-to-business agricultural commodity trading, India. Established 2021.</p>
     </div>
-    <nav class="footer-nav" aria-label="Footer">
-        ${links}
+    <nav class="footer-groups" aria-label="Footer">
+      <div class="footer-col">
+        <p class="footer-heading">Explore</p>
+        <div class="footer-list">
+          ${exploreLinks}
+        </div>
+      </div>
+      <div class="footer-col">
+        <p class="footer-heading">Work with us</p>
+        <div class="footer-list">
+          ${workLinks}
+        </div>
+      </div>
     </nav>
   </div>
   <div class="footer-bottom">

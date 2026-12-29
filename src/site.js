@@ -53,34 +53,52 @@ if (menuBtn && drawer) {
   });
 }
 
-/* ---- Light inner-page motion (transform + opacity only, never hijacks scroll) */
+/* ---- Light inner-page & post-cinematic motion (transform + opacity only, resilient fallback) */
 const prefersReduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const reveals = [...document.querySelectorAll('[data-reveal]')];
 
 if (reveals.length) {
+  const show = (el) => el.classList.add('is-visible');
   if (prefersReduced || !('IntersectionObserver' in window)) {
-    reveals.forEach((el) => el.classList.add('is-visible'));
+    reveals.forEach(show);
   } else {
     document.documentElement.classList.add('has-reveal');
     const io = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
           if (entry.isIntersecting) {
-            entry.target.classList.add('is-visible');
+            show(entry.target);
             io.unobserve(entry.target);
           }
         }
       },
-      { rootMargin: '0px 0px -8% 0px', threshold: 0.08 }
+      { rootMargin: '0px 0px -4% 0px', threshold: 0.04 }
     );
-    reveals.forEach((el) => {
-      const rect = el.getBoundingClientRect();
-      if (rect.top < window.innerHeight * 0.94) {
-        el.classList.add('is-visible');
-      } else {
-        io.observe(el);
+    const sweepVisible = () => {
+      const limit = window.innerHeight * 1.08;
+      for (const el of reveals) {
+        if (el.classList.contains('is-visible')) continue;
+        const rect = el.getBoundingClientRect();
+        if (rect.top < limit || rect.bottom <= window.innerHeight) {
+          show(el);
+          io.unobserve(el);
+        }
       }
-    });
+    };
+    reveals.forEach((el) => io.observe(el));
+    sweepVisible();
+    let sweepPending = false;
+    window.addEventListener('scroll', () => {
+      if (!sweepPending) {
+        sweepPending = true;
+        requestAnimationFrame(() => {
+          sweepPending = false;
+          sweepVisible();
+        });
+      }
+    }, { passive: true });
+    window.addEventListener('hashchange', () => setTimeout(sweepVisible, 60));
+    window.addEventListener('load', sweepVisible, { once: true });
   }
 }
 
