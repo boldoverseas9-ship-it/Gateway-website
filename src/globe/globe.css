@@ -1,0 +1,51 @@
+/* The globe on /global-trade/. Words and picture have their own columns, so they can never overlap. */
+.globe { position: relative; background: linear-gradient(var(--green), var(--green-deep) 45vh); color: var(--ivory); scroll-margin-top: var(--bar); }
+.globe[data-mode=live] { height: 420vh; }
+.globe-pin { display: grid; grid-template-rows: auto minmax(0, 1fr); overflow: hidden; }
+.globe[data-mode=live] .globe-pin { position: sticky; top: var(--bar); height: calc(100vh - var(--bar)); height: calc(100svh - var(--bar)); }
+.globe-words { padding: clamp(1.5rem, 4.5vh, 3rem) var(--side) 0; }
+.globe .kicker { color: var(--gold-soft); }
+.globe-words h2 { margin-top: .5rem; }
+.globe-words > p:not(.kicker, .globe-note) { margin-top: .7rem; max-width: 27rem; color: rgb(245 241 231 / .88); }
+.globe-picks { border: 0; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 1.5rem; }
+.globe-picks legend { padding: 1.1rem 0 .2rem; font-weight: 600; }
+.globe-picks button { min-height: 2.75rem; padding: .5rem 0 .3rem; border: 0; border-bottom: 1px solid rgb(245 241 231 / .28); background: none; color: rgb(245 241 231 / .84); font: inherit; text-align: left; cursor: pointer; transition: color .2s, border-color .2s, box-shadow .2s; }
+.globe-picks button:hover { color: var(--ivory); border-color: var(--ivory); }
+.globe-picks button[aria-pressed=true] { color: var(--ivory); font-weight: 600; border-color: var(--gold); box-shadow: inset 0 -2px var(--gold); }
+.globe-steps { list-style: none; display: grid; gap: .3rem; margin-top: clamp(1rem, 3vh, 1.75rem); }
+.globe-steps li { display: flex; align-items: center; gap: .75rem; color: rgb(245 241 231 / .66); transition: color .3s; }
+.globe-steps li::before { content: ""; width: .6rem; height: .6rem; margin-top: -.15rem; border: 1.5px solid currentColor; border-radius: 50%; }
+.globe-steps li[data-on] { color: var(--ivory); font-weight: 600; }
+.globe-steps li[data-on]::before { background: var(--gold); border-color: var(--gold); }
+.globe-ask { margin-top: clamp(1rem, 3vh, 1.75rem); }
+.globe-ask span { margin-left: .3em; }
+.globe-note { margin-top: .9rem; max-width: 27rem; font-size: .92rem; line-height: 1.4; color: rgb(245 241 231 / .78); }
+.globe-cell { position: relative; min-height: 20rem; touch-action: pan-y; }
+.globe[data-mode=live] .globe-cell { min-height: 0; cursor: grab; }
+.globe[data-mode=live] .globe-cell:active { cursor: grabbing; }
+.globe-cell canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity .9s; user-select: none; }
+.globe[data-ready] canvas { opacity: 1; }
+.globe-cell img { display: none; width: 100%; height: 100%; object-fit: cover; mask-image: linear-gradient(90deg, transparent, #000 14%); }
+.globe[data-mode=still] .globe-cell canvas { display: none; }
+.globe[data-mode=still] .globe-cell img { display: block; }
+.globe:not([data-mode=live]) :is(.globe-steps, .globe-lead) { display: none; }
+
+@media (min-width: 56rem) {
+  .globe-pin { grid-template: minmax(0, 1fr) / calc(var(--side) + clamp(20rem, 27vw, 25rem)) minmax(0, 1fr); }
+  .globe-words { align-self: center; padding: 1.5rem 1.25rem 1.5rem var(--side); }
+  .globe-cell canvas:first-of-type { mask-image: linear-gradient(90deg, transparent, #000 4rem), linear-gradient(transparent, #000 var(--lip, 0px)); mask-composite: intersect; }
+  .globe:not([data-mode=live]) .globe-cell { height: min(44rem, 60vw); }
+}
+@media (max-width: 55.99rem) {
+  .globe-cell canvas:first-of-type { mask-image: linear-gradient(transparent, #000 1.25rem); mask-composite: intersect; }
+  .globe-words { padding-bottom: .5rem; }
+  .globe[data-mode=live] .globe-steps { display: none; }
+  .globe:not([data-mode=live]) .globe-cell { height: 24rem; }
+}
+/* A phone needs its height for the globe */
+@media (max-width: 55.99rem) and (max-height: 50rem) {
+  .globe[data-mode=live] .globe-words > p.globe-lead { display: none; }
+  .globe-picks legend { padding-top: .6rem; }
+  .globe-ask { margin-top: .9rem; }
+  .globe-note { margin-top: .6rem; }
+}
