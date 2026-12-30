@@ -58,12 +58,17 @@ function createPlayer(canvas, { count, url, keep, focus, flow, sharp }) {
   }
   if (painter.kind === 'motion') (async () => { const r = await fetch(flow.url, { signal: ctl.signal }); if (!r.ok) throw new Error('no paths'); painter.motion = new Int8Array(await new Response(r.body.pipeThrough(new DecompressionStream('deflate'))).arrayBuffer()); draw(true); })().catch(() => {}); // without them: whole pictures
   (async () => { try { await fetchPicture(0); maps.set(0, await createImageBitmap(blobs[0])); draw(true); open.ok(); fetchAll(); } catch (e) { open.no(e); } })();
+  // At rest the film glides to the nearest whole picture, so what stands still is always a real, sharp one.
+  let idle = 0, glide = 0;
+  const show = (i) => { at = i; draw(); tend(); };
+  const settle = () => { const from = at, to = Math.round(at), t0 = performance.now(); if (Math.abs(to - from) < 0.004) return; const go = (now) => { const p = clamp((now - t0) / 180); show(from + (to - from) * p * p * (3 - 2 * p)); glide = p < 1 && !dead ? requestAnimationFrame(go) : 0; }; glide = requestAnimationFrame(go); };
+  let want = -1;
   return {
     ready,
-    seek(i) { i = clamp(i, 0, count - 1); if (Math.abs(i - at) > 0.01) dir = i > at ? 1 : -1; at = i; draw(); tend(); },
-    resize(w, h) { const d = Math.min(devicePixelRatio || 1, sharp, 1600 / Math.max(w, 1)); canvas.width = Math.round(w * d); canvas.height = Math.round(h * d); draw(true); },
+    seek(i) { i = clamp(i, 0, count - 1); if (i === want) return; want = i; clearTimeout(idle); cancelAnimationFrame(glide); if (Math.abs(i - at) > 0.01) dir = i > at ? 1 : -1; show(i); idle = setTimeout(settle, 90); },
+    resize(w, h) { const d = Math.min(devicePixelRatio || 1, sharp, 1920 / Math.max(w, 1)); canvas.width = Math.round(w * d); canvas.height = Math.round(h * d); draw(true); },
     info: () => ({ count, at, kind: painter.kind, loaded: blobs.filter(Boolean).length, decoded: maps.size, draws, late }),
-    destroy() { dead = true; ctl.abort(); painter.destroy(); maps.forEach((b) => b.close()); maps.clear(); },
+    destroy() { dead = true; clearTimeout(idle); cancelAnimationFrame(glide); ctl.abort(); painter.destroy(); maps.forEach((b) => b.close()); maps.clear(); },
   };
 }
 
@@ -84,14 +89,18 @@ export function mountFilm(root, { mode = pickMode(), base = 'film', data, sharp 
   const frameAt = (p) => { const y = clamp(p) * (way.length - 1), i = Math.min(way.length - 2, Math.floor(y)); return way[i] + (way[i + 1] - way[i]) * (y - i); };
   const shotAt = (f) => { let k = clips - 1; while (starts[k] > f) k--; return Math.min(clips, k + (f - starts[k]) / (k === clips - 1 ? frames - starts[k] : lengths[k])); };
   const scrollFor = (x) => { let a = 0, b = 1; for (let n = 0; n < 30; n++) { const m = (a + b) / 2; if (shotAt(frameAt(m)) < x) a = m; else b = m; } return x <= 0 ? 0 : b; };
-  const player = createPlayer(canvas, { count, sharp, keep: lite ? 16 : 26, url: (i) => `${base}/${set}/${String(i).padStart(3, '0')}.avif`,
-    flow: { url: `${base}/${set}.flow`, w: data.flow.w, h: data.flow.h, scale: data.flow.scale[set] },
-    focus: (i) => { const x = shotAt(i * step), k = Math.min(clips - 1, Math.floor(x)); return FOCUS[k] + (FOCUS[k + 1] - FOCUS[k]) * (x - k); } });
+  // Busy scenes keep more pictures than calm ones: data.at says which film frame each picture shows.
+  const at = data.at?.[set]; let spot = 0;
+  const pictureAt = (f) => { if (!at) return f / step; while (spot < at.length - 2 && at[spot + 1] <= f) spot++; while (spot > 0 && at[spot] > f) spot--; return spot + (f - at[spot]) / (at[spot + 1] - at[spot]); };
+  const filmFrame = (i) => { if (!at) return i * step; const k = Math.min(at.length - 2, Math.floor(i)); return at[k] + (at[k + 1] - at[k]) * (i - k); };
+  const player = createPlayer(canvas, { count, sharp, keep: lite ? 16 : 22, url: (i) => `${base}/${set}/${String(i).padStart(3, '0')}.avif`,
+    flow: { crisp: true, url: `${base}/${set}.flow`, w: data.flow.w, h: data.flow.h, scale: data.flow.scale[set] },
+    focus: (i) => { const x = shotAt(filmFrame(i)), k = Math.min(clips - 1, Math.floor(x)); return FOCUS[k] + (FOCUS[k + 1] - FOCUS[k]) * (x - k); } });
   const on = (t, e, f) => { t.addEventListener(e, f, { passive: e === 'scroll' }); off.push(() => t.removeEventListener(e, f)); };
 
   const shown = []; let toned = '';
   function paint() {
-    const f = frameAt(state.p), x = shotAt(f); player.seek(f / step);
+    const f = frameAt(state.p), x = shotAt(f); player.seek(pictureAt(f));
     chapters.forEach((c, i) => {
       const [a, b] = spans[i], f = 0.1, inn = a <= 0 ? 1 : ramp(x, a, a + f), out = b >= clips ? 1 : 1 - ramp(x, b - f, b), o = Math.min(inn, out);
       if (o === shown[i]) return; shown[i] = o; // untouched copy costs nothing
