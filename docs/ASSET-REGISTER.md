@@ -90,3 +90,19 @@ Cut on this computer from pictures already listed above. No new images and no cr
 | `road-wide`, `sea-wide` (2560 x 1440) | Single frames of the film clips `6-to-port.mp4` and `7-rise.mp4` |
 
 All are illustrative and are captioned that way wherever they could be taken for Gateway premises, land or vehicles.
+
+## Printed sacks and repaired grain scenes (2026-12-30, made on this computer, no credits)
+
+Built from the approved clips in `style-frames/film-cut`, which are untouched. Edited copies: `style-frames/film-printed`. Scripts: `scripts/film-vfx`.
+
+| File | What it is |
+|---|---|
+| `public/film-2/wide`, `small` | What the homepage plays: 579 pictures at 1920 px (38.3 MB) or 300 at 1280 px (10.3 MB) |
+| `public/film-2-phone` | Upright phone pictures: 300 (11.9 MB) |
+| `public/stills/procurement-printed.webp` | Warehouse still with printed sacks, for the homepage |
+
+In the grain close-ups everything is the approved clip as filmed. Smeared paddy is repaired with sharper frames of the same clip, and the paddy is lightly sharpened.
+
+The Gateway logo (`brand/logo.png`, unchanged shape, one green ink) was painted on the sacks afterwards. The warehouse, sacks and workers are illustrative and AI-generated. They do not show Gateway property, packaging or staff.
+
+`public/film` and `public/film-phone` are the earlier sets and are no longer loaded by the page.

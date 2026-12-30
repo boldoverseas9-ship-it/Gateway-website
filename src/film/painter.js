@@ -6,14 +6,22 @@ const VERT = `#version 300 es
 in vec2 p; out vec2 uv; uniform vec4 crop; void main() { uv = crop.xy + (p * .5 + .5) * crop.zw; uv.y = 1. - uv.y; gl_Position = vec4(p, 0., 1.); }`;
 const FRAG = `#version 300 es
 precision highp float; in vec2 uv; out vec4 o; uniform sampler2D a, b; uniform highp sampler2D flow; uniform float t, scale;
+// A shifted picture goes slightly soft with plain sampling; this keeps its fine detail (Catmull-Rom, five reads).
+vec3 fine(sampler2D s, vec2 u) {
+  vec2 n = vec2(textureSize(s, 0)), p = u * n, c = floor(p - .5) + .5, f = p - c, a = f * (-.5 + f * (1. - .5 * f)), d = 1. + f * f * (-2.5 + 1.5 * f), e = f * (.5 + f * (2. - 1.5 * f)), g = f * f * (-.5 + .5 * f), m = d + e;
+  vec2 q0 = (c - 1.) / n, q1 = (c + e / m) / n, q2 = (c + 2.) / n; float w0 = m.x * a.y, w1 = a.x * m.y, w2 = m.x * m.y, w3 = g.x * m.y, w4 = m.x * g.y;
+  return clamp((texture(s, vec2(q1.x, q0.y)).rgb * w0 + texture(s, vec2(q0.x, q1.y)).rgb * w1 + texture(s, q1).rgb * w2 + texture(s, vec2(q2.x, q1.y)).rgb * w3 + texture(s, vec2(q1.x, q2.y)).rgb * w4) / (w0 + w1 + w2 + w3 + w4), 0., 1.);
+}
 void main() {
   vec2 f = texture(flow, uv).rg * scale; f = texture(flow, uv - f * (t - .5) * .5).rg * scale;
-  vec3 x = texture(a, uv - f * t).rgb, y = texture(b, uv + f * (1. - t)).rgb;
-  float odd = smoothstep(.08, .3, distance(x, y)); // where the two disagree, lean on the nearer one instead of showing both
-  o = vec4(mix(x, y, mix(t, smoothstep(.25, .75, t), odd)), 1.);
+  vec3 x = READ(a, uv - f * t), y = READ(b, uv + f * (1. - t));
+  float odd = smoothstep(ODD, distance(x, y)); // where the two disagree, lean on the nearer one instead of showing both
+  o = vec4(mix(x, y, mix(t, smoothstep(TURN, t), odd)), 1.);
 }`;
 
 export function createPainter(canvas, flow) {
+  // crisp: switch from one picture to the next almost at once, because mixing two looks blurred. Water needs the softer turn.
+  const frag = FRAG.replace('ODD', flow.crisp ? '.03, .14' : '.08, .3').replace('TURN', flow.crisp ? '.44, .56' : '.25, .75').replace(/READ\((\w), (.*?)\)(?=[,;])/g, flow.crisp ? 'fine($1, $2)' : 'texture($1, $2).rgb');
   const gl = canvas.getContext('webgl2', { alpha: false, antialias: false, depth: false, stencil: false, powerPreference: 'high-performance' });
   if (!gl) {
     const c = canvas.getContext('2d', { alpha: false }); let last = -1;
@@ -21,7 +29,7 @@ export function createPainter(canvas, flow) {
   }
   let u, pics, paths, clock = 0, lost = false, motion = null;
   function setup() {
-    const prog = gl.createProgram(); for (const [k, s] of [[gl.VERTEX_SHADER, VERT], [gl.FRAGMENT_SHADER, FRAG]]) { const x = gl.createShader(k); gl.shaderSource(x, s); gl.compileShader(x); gl.attachShader(prog, x); }
+    const prog = gl.createProgram(); for (const [k, s] of [[gl.VERTEX_SHADER, VERT], [gl.FRAGMENT_SHADER, frag]]) { const x = gl.createShader(k); gl.shaderSource(x, s); gl.compileShader(x); gl.attachShader(prog, x); }
     gl.linkProgram(prog); if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(prog) || 'shader'); gl.useProgram(prog);
     gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW); const p = gl.getAttribLocation(prog, 'p'); gl.enableVertexAttribArray(p); gl.vertexAttribPointer(p, 2, gl.FLOAT, false, 0, 0);
     u = Object.fromEntries(['a', 'b', 'flow', 't', 'scale', 'crop'].map((n) => [n, gl.getUniformLocation(prog, n)])); gl.uniform1i(u.a, 0); gl.uniform1i(u.b, 1); gl.uniform1i(u.flow, 2);
