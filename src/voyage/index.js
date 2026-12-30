@@ -6,19 +6,26 @@
  */
 import './voyage.css';
 import data from './voyage.json';
+import phone from './phone.json';
 import { createPainter } from '../film/painter.js';
 
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
-const { way, cuts, centre } = data; // way: [scroll 0-1, film frame] pairs; cuts: [from, to] frames where one shot melts into the next
+const { way, cuts } = data; // way: [scroll 0-1, film frame] pairs; cuts: [from, to] frames where one shot melts into the next
 const between = (list, x) => { let i = 1; while (i < list.length - 1 && list[i][0] < x) i++; const [a, p] = list[i - 1], [b, q] = list[i]; return p + (q - p) * clamp((x - a) / (b - a || 1)); };
 
 export function mountVoyage(root, film) {
   const stage = root?.querySelector('[data-voyage-stage]'), run = root?.querySelector('[data-voyage-run]');
   if (!stage || film.dataset.mode !== 'film') return null; // the plain page shows one picture instead
   const canvas = stage.querySelector('canvas'), lite = Math.min(innerWidth, innerHeight) < 600 || (navigator.deviceMemory || 8) <= 4;
-  const name = lite ? 'small' : 'wide', { count, step, scale } = data.sets[name], keep = lite ? 10 : 16, base = `/voyage/${data.version}/${name}`; // each build has its own folder, so old and new pictures can never mix
-  const painter = createPainter(canvas, { w: data.flow.w, h: data.flow.h, scale });
-  const blobs = new Array(count), maps = new Map(), busy = new Set(), asked = new Set();
+  const upright = matchMedia('(orientation: portrait) and (max-width: 599px)'), keep = lite ? 10 : 16;
+  let name, count, step, base, centre, painter, blobs, asked, busy, turn = 0; const maps = new Map();
+  function pick() { // upright phones have their own sharp pictures (scripts/phone-frames.py)
+    const tall = upright.matches, set = tall ? phone : data.sets[lite ? 'small' : 'wide']; name = tall ? 'phone' : lite ? 'small' : 'wide'; ({ count, step } = set);
+    base = tall ? '/voyage-phone/small' : `/voyage/${data.version}/${name}`; centre = tall ? phone.centre : data.centre; // each build has its own folder, so old and new pictures can never mix
+    painter?.destroy(); painter = createPainter(canvas, { w: data.flow.w, h: data.flow.h, scale: set.scale });
+    for (const b of maps.values()) b.close(); maps.clear(); blobs = new Array(count); asked = new Set(); busy = new Set(); turn++;
+  }
+  pick();
   const says = [...run.querySelectorAll('[data-voyage-say]')].map((el) => [el, ...el.dataset.voyageSay.split(' ').map(Number)]), note = stage.querySelector('.voyage-note');
   let at = 0, dir = 1, near = false, started = false, drawn = -1, late = 0, draws = 0, goal = 0, id = 0, then = 0, still = 0;
 
@@ -35,9 +42,9 @@ export function mountVoyage(root, film) {
   }
   async function decode(i) {
     if (!near || i < 0 || i >= count || maps.has(i) || busy.has(i) || !blobs[i]) return;
-    busy.add(i);
-    try { const b = await createImageBitmap(blobs[i]); if (!near || (!wanted(i) && maps.size)) b.close(); else { maps.set(i, b); if (Math.abs(i - at) < 2 || maps.size === 1) draw(true); } } catch { /* a damaged picture is skipped */ } finally { busy.delete(i); }
-    if (near) tend();
+    const mine = turn, set = busy; set.add(i);
+    try { const b = await createImageBitmap(blobs[i]); if (mine !== turn || !near || (!wanted(i) && maps.size)) b.close(); else { maps.set(i, b); if (Math.abs(i - at) < 2 || maps.size === 1) draw(true); } } catch { /* a damaged picture is skipped */ } finally { set.delete(i); }
+    if (near && mine === turn) tend();
   }
   function tend() {
     for (const [k, b] of maps) if (!wanted(k) && maps.size > 1) { b.close(); maps.delete(k); }
@@ -45,10 +52,10 @@ export function mountVoyage(root, film) {
     for (let d = 0; d <= keep && busy.size < 4; d++) { decode(c + d * dir); if (d <= keep / 2 && busy.size < 4) decode(c - d * dir); }
   }
   function start() {
-    if (started) return; started = true;
-    fetch(`${base}.flow`).then((r) => { if (!r.ok) throw 0; return new Response(r.body.pipeThrough(new DecompressionStream('deflate'))).arrayBuffer(); }).then((b) => { painter.motion = new Int8Array(b); draw(true); }).catch(() => {});
+    if (started) return; started = true; const mine = turn;
+    fetch(`${base}.flow`).then((r) => { if (!r.ok) throw 0; return new Response(r.body.pipeThrough(new DecompressionStream('deflate'))).arrayBuffer(); }).then((b) => { if (mine !== turn) return; painter.motion = new Int8Array(b); draw(true); }).catch(() => {});
     const next = () => { let b = -1, s = 1e9; for (let i = 0; i < count; i++) if (!asked.has(i)) { const v = (i % 12 ? 40 : 0) + (i >= at ? i - at : (at - i) * 1.6); if (v < s) { s = v; b = i; } } if (b >= 0) asked.add(b); return b; };
-    const work = async () => { for (let i = next(); i >= 0; i = next()) { try { const r = await fetch(`${base}/${String(i).padStart(3, '0')}.avif`); if (r.ok) { blobs[i] = await r.blob(); if (near && wanted(i)) tend(); } } catch { /* the poster stays */ } } };
+    const work = async () => { for (let i = next(); i >= 0 && mine === turn; i = next()) { try { const r = await fetch(`${base}/${String(i).padStart(3, '0')}.avif`); if (r.ok) { const b = await r.blob(); if (mine !== turn) return; blobs[i] = b; if (near && wanted(i)) tend(); } } catch { /* the poster stays */ } } };
     for (let k = 0; k < 5; k++) work();
   }
   function show(f) { const i = clamp(f / step, 0, count - 1); if (Math.abs(i - at) > 0.01) dir = i > at ? 1 : -1; at = i; draw(); tend(); }
@@ -74,7 +81,8 @@ export function mountVoyage(root, film) {
     if (g !== goal || !was) { goal = g; still = performance.now(); if (!was) { pos = goal; draw(true); tend(); } }
     if (!id) { then = performance.now() - 16; id = requestAnimationFrame(tick); }
   }
-  const fit = () => { const d = Math.min(devicePixelRatio || 1, 1.5, 1600 / Math.max(stage.clientWidth, 1)); canvas.width = Math.max(1, Math.round(canvas.clientWidth * d)); canvas.height = Math.max(1, Math.round(canvas.clientHeight * d)); draw(true); place(); };
+  const fit = () => { const d = Math.min(devicePixelRatio || 1, upright.matches ? 2 : 1.5, 1600 / Math.max(stage.clientWidth, 1)); canvas.width = Math.max(1, Math.round(canvas.clientWidth * d)); canvas.height = Math.max(1, Math.round(canvas.clientHeight * d)); draw(true); place(); };
   addEventListener('scroll', place, { passive: true }); new ResizeObserver(fit).observe(stage); fit();
+  upright.addEventListener('change', () => { pick(); started = false; near = false; drawn = -1; at = pos = 0; fit(); });
   return { info: () => ({ name, frame: pos, goal, near, loaded: blobs.filter(Boolean).length, count, decoded: maps.size, draws, late, kind: painter.kind }) };
 }

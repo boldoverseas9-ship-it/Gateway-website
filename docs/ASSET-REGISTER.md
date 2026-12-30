@@ -61,3 +61,32 @@ Known flaws of the earlier clips, not in use: the camera drifts slightly forward
 Terms: Higgsfield's help centre says outputs may be used commercially (search summary read 2026-12-29). The full Terms of Use and MiniMax's own terms have not been read and must be before launch.
 
 The rows about `src/journey` and `public/frames` belong to the earlier 3D prototype, which the homepage no longer uses. No stock photographs or downloaded models are used. The film is illustrative and must not be captioned as Gateway's premises, vehicles or staff.
+
+## Globe on the Global trade page (public-domain sources, no credits)
+
+Downloaded 2026-12-30 with approval, then prepared on this computer by `scripts/globe-assets.py`.
+
+| File | What it is |
+|---|---|
+| `public/globe/land.webp`, `land-s.webp`, `sea.webp` | NASA Blue Marble Next Generation (Reto Stöckli, NASA Earth Observatory), 3600 x 1800, public domain, from Wikimedia Commons (`Blue Marble Next Generation + topography + bathymetry.jpg`). Land and sea separated and recoloured |
+| `public/globe/coast.webp` | Coastlines from Natural Earth 1:50m land, public domain (`ne_50m_land.geojson`). No political borders are used or drawn |
+| `public/globe/clouds.webp`, `ship.webp`, `wake.webp` | Made in code. The clouds are not real weather and the ship is not a real vessel |
+| `public/globe/still.webp` | Picture of the finished globe, shown when the browser cannot draw it |
+
+The routes in `src/globe/routes.json` are illustrative and hand-placed. All were checked to stay on water, apart from the Suez Canal. They are not Gateway Exports shipments or destinations, and the page says so. The four regions are examples until Gateway confirms where it trades.
+
+## Sharp pictures for upright phones (made on this computer, no credits)
+
+`public/film-phone` (237 pictures, 9.8 MB) and `public/voyage-phone` (97 pictures, 3.1 MB) are upright cuts from the same original 2560 x 1440 clips, built by `scripts/phone-frames.py`. Phones used to stretch pictures 540 px tall; these are 1344 px tall. The laptop sets and the original clips are unchanged.
+
+## Large photographs for the inner pages
+
+Cut on this computer from pictures already listed above. No new images and no credits.
+
+| File in `public/stills` | Made from |
+|---|---|
+| `fields-wide`, `paddy-wide`, `harvest-wide`, `commodities-wide`, `procurement-wide` (2560 x 1440) | `style-frames/originals` 01, 02, 03, 04 and 05, by `scripts/page-stills.py` |
+| `rice-close`, `chana-close`, `moong-close`, `maize-close` (1500 x 1875) | Close-ups of original 04, by the same script |
+| `road-wide`, `sea-wide` (2560 x 1440) | Single frames of the film clips `6-to-port.mp4` and `7-rise.mp4` |
+
+All are illustrative and are captioned that way wherever they could be taken for Gateway premises, land or vehicles.

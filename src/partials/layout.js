@@ -5,8 +5,16 @@ const NAV_ITEMS = [
   { id: 'about', label: 'About', href: '/about/' },
 ];
 
+const FOOTER_PRODUCTS = [
+  { id: 'rice', label: 'Rice', href: '/products/#rice' },
+  { id: 'chana-dal', label: 'Chana dal', href: '/products/#chana-dal' },
+  { id: 'pulses', label: 'Pulses', href: '/products/#pulses' },
+  { id: 'maize', label: 'Maize', href: '/products/#maize' },
+  { id: 'essential-groceries', label: 'Essential groceries', href: '/products/#essential-groceries' },
+];
+
 const FOOTER_EXPLORE = [
-  { id: 'products', label: 'Products', href: '/products/' },
+  { id: 'products', label: 'All products', href: '/products/' },
   { id: 'business', label: 'Our business', href: '/business/' },
   { id: 'global-trade', label: 'Global trade', href: '/global-trade/' },
   { id: 'about', label: 'About', href: '/about/' },
@@ -14,7 +22,9 @@ const FOOTER_EXPLORE = [
 
 const FOOTER_WORK = [
   { id: 'partnerships', label: 'Institutional partnerships', href: '/partnerships/' },
-  { id: 'contact', label: 'Bulk enquiries', href: '/contact/' },
+  { id: 'contact', label: 'Contact us', href: '/contact/' },
+  { id: 'supply', label: 'Offer a supply', href: '/contact/?role=supply' },
+  { id: 'faq', label: 'Buyer questions', href: '/contact/#faq' },
 ];
 
 function navLink(item, currentPage, extraClass = '') {
@@ -38,14 +48,14 @@ export function renderHeader(currentPage) {
   const desktopLinks = NAV_ITEMS.map((item) => navLink(item, currentPage)).join('\n      ');
   const mobileLinks = [
     ...NAV_ITEMS.map((item) => navLink(item, currentPage)),
-    `<a href="${enquireHref}" class="${enquireClass}"${enquireCurrent}>Enquire</a>`,
+    `<a href="${enquireHref}" class="${enquireClass}"${enquireCurrent}>Contact us</a>`,
   ].join('\n        ');
 
   return `<header class="bar">
   <a class="mark" href="${logoHref}" aria-label="${logoLabel}"><img class="on-day" src="/brand/logo.webp" alt="" width="482" height="160"><img class="on-night" src="/brand/logo-light.webp" alt="" width="482" height="160"></a>
   <nav class="desk-nav" aria-label="Main">
       ${desktopLinks}
-      <a class="${enquireClass}" href="${enquireHref}"${enquireCurrent}>Enquire</a>
+      <a class="${enquireClass}" href="${enquireHref}"${enquireCurrent}>Contact us</a>
   </nav>
   <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
     <span class="menu-btn-label">Menu</span>
@@ -61,23 +71,25 @@ export function renderHeader(currentPage) {
 }
 
 export function renderFooter(currentPage) {
+  const productLinks = FOOTER_PRODUCTS.map((item) => navLink(item, currentPage)).join('\n          ');
   const exploreLinks = FOOTER_EXPLORE.map((item) => navLink(item, currentPage)).join('\n          ');
   const workLinks = FOOTER_WORK.map((item) => navLink(item, currentPage)).join('\n          ');
-  const reviewLine =
-    currentPage === 'home'
-      ? `\n    <p class="review">Draft for review. View it as <a href="?mode=film">film</a> or <a href="?mode=static">still page</a>.</p>`
-      : '';
-
   return `<footer class="site-footer">
   <div class="footer-top">
     <div class="footer-brand">
       <a class="sign" href="/"><img src="/brand/logo-light.webp" alt="Gateway Imports and Exports" width="482" height="160" loading="lazy"></a>
-      <p class="footer-tagline">Connecting Agricultural Markets. Delivering Reliable Trade.</p>
+      <p class="footer-tagline">Connecting Agricultural Markets. <span>Delivering Reliable Trade.</span></p>
       <p class="footer-sub">Business-to-business agricultural commodity trading, India. Established 2021.</p>
     </div>
     <nav class="footer-groups" aria-label="Footer">
       <div class="footer-col">
-        <p class="footer-heading">Explore</p>
+        <p class="footer-heading">Commodities</p>
+        <div class="footer-list">
+          ${productLinks}
+        </div>
+      </div>
+      <div class="footer-col">
+        <p class="footer-heading">Company</p>
         <div class="footer-list">
           ${exploreLinks}
         </div>
@@ -91,8 +103,8 @@ export function renderFooter(currentPage) {
     </nav>
   </div>
   <div class="footer-bottom">
-    <p>Gateway Exports. Agricultural commodity trading, India. Established 2021.</p>
-    <p>The film is computer-generated. The truck, port and people in it are illustrations, not Gateway's own.</p>${reviewLine}
+    <p>&copy; ${new Date().getFullYear()} Gateway Exports</p>
+    <a class="footer-up" href="#top">Back to top<span class="footer-up-ring" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg></span></a>
   </div>
 </footer>`;
 }
