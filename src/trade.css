@@ -1,0 +1,170 @@
+/* /global-trade/: one idea per screen, in the approved font and colours */
+.g-hero, .g-road { position: relative; isolation: isolate; overflow: hidden; }
+.g-photo { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; }
+.g-note { position: absolute; right: var(--side); bottom: 1rem; padding: .2rem .55rem; font-size: .9rem; color: var(--ivory); background: rgb(20 26 22 / .55); }
+
+.g-hero { min-height: calc(100svh - var(--bar)); padding: clamp(3rem, 9vh, 6.5rem) var(--side) 5rem; }
+.g-hero::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(100deg, rgb(245 241 231 / .82), rgb(245 241 231 / .5) 34%, transparent 62%); }
+.g-hero .g-photo { object-position: 70% 60%; }
+.g-hero h1 { max-width: 11ch; font-size: clamp(2.75rem, 5.6vw, 5.5rem); line-height: 1; }
+.g-hero p { max-width: 27rem; margin-top: 1.5rem; font-size: 1.25rem; }
+.g-acts { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 2rem; margin-top: 2.25rem; }
+.g-acts .txt { font-weight: 600; text-underline-offset: .35em; text-decoration-thickness: 1px; padding-block: .6rem; }
+
+/* The port stays where it is and turns to dusk while the globe rises out of it, so there is no edge between them */
+.g-open .globe::before { content: ""; position: absolute; inset: auto 0 calc(100% - 1px); height: 85vh; pointer-events: none; transform: scaleY(var(--dusk, 0)); transform-origin: bottom; background: linear-gradient(to top, var(--green), rgb(23 59 44 / .94) 14%, rgb(23 59 44 / .74) 34%, rgb(23 59 44 / .42) 58%, rgb(23 59 44 / .14) 82%, transparent); }
+@media (min-height: 40rem) {
+  .g-hero { position: sticky; top: var(--bar); }
+  .g-hero > :not(.g-photo) { opacity: var(--words, 1); }
+  .g-hero[data-away] > :not(.g-photo) { pointer-events: none; }
+}
+
+/* who does what, leg by leg */
+.g-deal { padding: clamp(4.5rem, 9vw, 8.5rem) var(--side); background: var(--paper); scroll-margin-top: var(--bar); }
+.g-deal h2 { max-width: 17ch; font-size: clamp(2.25rem, 4.2vw, 4rem); }
+.g-deal-lead { max-width: 37rem; margin-top: 1.25rem; font-size: 1.2rem; }
+.g-pick { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: clamp(2rem, 4vw, 3rem); }
+.g-pick button { min-height: 3rem; min-width: 5rem; padding: .3rem 1.15rem .15rem; border: 1px solid var(--field); border-radius: 3px; background: none; color: var(--charcoal); font: 600 1.125rem/1 var(--font); cursor: pointer; transition: background-color .2s, color .2s, border-color .2s; }
+.g-pick button:hover { border-color: var(--green); }
+.g-pick button[aria-pressed=true] { background: var(--green); border-color: var(--green); color: var(--ivory); }
+.g-say { min-height: 5.6em; max-width: 46rem; margin-top: 2rem; font-size: clamp(1.25rem, 1.75vw, 1.6rem); line-height: 1.4; }
+.g-say b { display: block; font-weight: 600; color: var(--green); }
+.g-track { position: relative; --k: 3; }
+.g-legs { display: grid; list-style: none; }
+.g-legs li { position: relative; }
+.g-legs li::before { content: ""; position: absolute; background: var(--gold); transition: background-color .45s cubic-bezier(.22, 1, .36, 1); }
+.g-legs li[data-who=seller]::before { background: var(--green); }
+.g-legs strong { display: block; font-weight: 600; line-height: 1.25; }
+.g-legs span { color: var(--ink-2); }
+.g-legs li[data-who=seller] span { color: var(--green); }
+.g-risk { position: absolute; font-weight: 600; line-height: 1.2; color: var(--charcoal); }
+.g-risk::before { content: ""; position: absolute; background: var(--charcoal); }
+@media (min-width: 56rem) {
+  .g-track { padding-top: 3.1rem; }
+  .g-legs { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+  .g-legs li { padding: 1.9rem 1rem 0 0; }
+  .g-legs li::before { inset: 0 0 auto; height: 1rem; }
+  .g-risk { top: 0; left: calc(var(--k) / 7 * 100%); white-space: nowrap; transform: translateX(calc(var(--k) / -7 * 100%)); transition: left .6s cubic-bezier(.22, 1, .36, 1), transform .6s cubic-bezier(.22, 1, .36, 1); }
+  .g-risk::before { top: 1.6rem; left: calc(var(--k) / 7 * 100% - 1px); width: 2px; height: 3rem; transition: left .6s cubic-bezier(.22, 1, .36, 1); }
+}
+@media (max-width: 55.99rem) {
+  .g-legs { grid-auto-rows: 4.75rem; }
+  .g-legs li { padding: .95rem 0 0 2.25rem; }
+  .g-legs li::before { inset: 0 auto 0 0; width: .9rem; }
+  .g-track { padding-block: 1rem; }
+  .g-risk { left: 0; right: 0; top: calc(1rem + var(--k) * 4.75rem); padding-left: 2.25rem; font-size: .98rem; transform: translateY(-50%); transition: top .6s cubic-bezier(.22, 1, .36, 1); }
+  .g-risk::before { left: -.35rem; width: 1.9rem; height: 2px; top: 50%; }
+}
+.g-more { margin-top: clamp(2.5rem, 5vw, 4rem); max-width: 100%; }
+.g-more summary { width: fit-content; padding: .5rem 0; font-weight: 600; cursor: pointer; }
+.g-more summary span { text-decoration: underline; text-underline-offset: .35em; text-decoration-thickness: 1px; }
+.g-more .papers-table { margin-top: 1rem; }
+.g-more .papers-table thead th { text-transform: none; letter-spacing: 0; font-size: 1rem; }
+.g-more .gt-aside { margin-top: 1.25rem; }
+
+/* packing: words beside a photograph that runs off the page */
+.g-pack { display: grid; background: var(--ivory); scroll-margin-top: var(--bar); }
+.g-pack figure { position: relative; min-height: 22rem; }
+.g-pack .g-photo { z-index: 0; object-position: 78% 60%; }
+.g-pack .g-note { right: 1rem; }
+.g-pack-words { padding: clamp(3.5rem, 7vw, 6.5rem) var(--gutter); }
+.g-pack h2 { max-width: 13ch; }
+.g-pack dl { display: grid; gap: 1.6rem; margin-top: 2.25rem; max-width: 34rem; }
+.g-pack dt { font-size: 1.3rem; font-weight: 600; line-height: 1.2; }
+.g-pack dd { margin-top: .25rem; color: var(--ink-2); }
+@media (min-width: 56rem) {
+  .g-pack { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .g-pack-words { padding-left: var(--side); padding-right: clamp(2.5rem, 5vw, 5rem); }
+  .g-pack figure { min-height: 40rem; }
+}
+
+/* papers, grouped by the people who issue them */
+.g-papers { padding: clamp(4.5rem, 9vw, 8.5rem) var(--side); background: var(--green); color: var(--ivory); display: grid; gap: 3rem clamp(3rem, 8vw, 8rem); scroll-margin-top: var(--bar); }
+.g-papers h2 { max-width: 12ch; font-size: clamp(2.25rem, 4.2vw, 4rem); }
+.g-papers-head p { max-width: 25rem; margin-top: 1.25rem; color: rgb(245 241 231 / .86); }
+.g-groups { display: grid; gap: clamp(2.25rem, 4vw, 3.25rem); }
+.g-groups h3 { color: var(--gold-soft); font-size: 1.2rem; }
+.g-groups dl { display: grid; gap: 1rem; margin-top: .9rem; }
+.g-groups dt { font-size: clamp(1.4rem, 2vw, 1.8rem); font-weight: 520; line-height: 1.15; font-stretch: 94%; }
+.g-groups dd { margin-top: .15rem; color: rgb(245 241 231 / .84); max-width: 34rem; }
+@media (min-width: 56rem) {
+  .g-papers { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+  .g-papers-head { position: sticky; top: calc(var(--bar) + 3rem); align-self: start; }
+}
+
+/* inside India */
+.g-road { min-height: min(46rem, 88svh); padding: clamp(3.5rem, 7vw, 6rem) var(--side) 5rem; scroll-margin-top: var(--bar); }
+.g-road::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(100deg, rgb(245 241 231 / .9), rgb(245 241 231 / .66) 30%, transparent 50%); }
+.g-road .g-photo { object-position: 78% 70%; }
+.g-road h2 { font-size: clamp(2.25rem, 4.2vw, 4rem); }
+.g-road p { max-width: min(27rem, 32vw); margin-top: 1.1rem; font-size: 1.15rem; }
+
+/* the last word: on white, so the green footer starts on its own clean edge */
+.g-close { padding: clamp(4rem, 7.5vw, 7.5rem) var(--side); background: var(--paper); }
+.g-close h2 { font-size: clamp(2.75rem, 5.6vw, 5.5rem); line-height: 1; }
+.g-close p { max-width: 34rem; font-size: 1.25rem; color: var(--ink-2); text-wrap: pretty; }
+@media (min-width: 56rem) {
+  .g-close { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 0 clamp(2.5rem, 6vw, 6rem); align-items: end; }
+}
+@media (max-width: 55.99rem) { .g-close p { margin-top: 1.5rem; } }
+
+@media (max-width: 55.99rem) {
+  .g-hero { min-height: calc(100svh - var(--bar)); padding-top: 2.25rem; }
+  .g-hero .g-photo { object-position: 58% 50%; }
+  .g-hero::after { background: linear-gradient(rgb(245 241 231 / .9), rgb(245 241 231 / .74) 48%, transparent 74%); }
+  .g-hero p { margin-top: 1rem; font-size: 1.15rem; }
+  .g-acts { margin-top: 1.5rem; }
+  .g-road { min-height: 48rem; }
+  .g-road::after { background: linear-gradient(rgb(245 241 231 / .94), rgb(245 241 231 / .82) 46%, transparent 66%); }
+  .g-road p { max-width: 34rem; }
+  .g-road .g-photo { object-position: 74% 100%; }
+}
+@media (prefers-reduced-motion: reduce) { .g-risk, .g-risk::before, .g-legs li::before { transition: none !important; } }
+
+@media (min-width: 56rem) {
+  .g-deal { padding-block: clamp(3.5rem, 6vw, 6rem); }
+  .g-deal-top { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: 4rem; margin-bottom: 2.5rem; }
+  .g-deal-top .g-pick { margin-top: .6rem; }
+}
+@media (max-width: 55.99rem) {
+  .g-pick { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 26rem; }
+  .g-legs { grid-auto-rows: 5.75rem; }
+  .g-legs li { padding-top: 1.35rem; }
+  .g-risk { top: calc(1rem + var(--k) * 5.75rem); }
+  /* the words get clear ground, the photograph sits whole beneath them */
+  .g-road { min-height: 0; padding-bottom: calc(62vw + 3rem); background: var(--ivory); }
+  .g-road::after { display: none; }
+  .g-road .g-photo { inset: auto 0 0; height: 62vw; object-position: 60% 70%; }
+}
+
+.g-more summary { display: flex; align-items: center; gap: .6rem; list-style: none; }
+.g-more summary::-webkit-details-marker { display: none; }
+.g-more summary::after { content: "+"; font-size: 1.4rem; font-weight: 400; line-height: 1; color: var(--gold-ink); }
+.g-more[open] summary::after { content: "\2212"; }
+/* very wide screens: the photographs keep their subject, the packing words keep their measure */
+@media (min-width: 110rem) {
+  .g-hero h1 { font-size: 6.25rem; }
+  .g-road { background: var(--ivory); }
+  .g-road::after { display: none; }
+  .g-road .g-photo { left: auto; right: 0; width: 74%; mask-image: linear-gradient(90deg, transparent, #000 34%); }
+}
+
+/* Green and ivory chapters meet on a clean edge. The truck is always shown whole, wheels on the road. */
+@media (min-width: 56rem) {
+  .g-road { min-height: max(33rem, 50vw); display: grid; align-content: center; justify-items: start; padding-block: 5rem; background: var(--ivory); }
+  .g-road::after { display: none; }
+  .g-road > :not(.g-photo, .g-note) { max-width: calc(39vw - var(--side)); }
+  .g-road p { max-width: min(25rem, calc(37vw - var(--side))); }
+  .g-road .g-photo { left: auto; right: 0; width: 60%; object-position: 92% 80%; mask-image: none; }
+}
+@media (max-width: 55.99rem) {
+  .g-road { padding-bottom: calc(68vw + 2.5rem); }
+  .g-road .g-photo { height: 68vw; object-position: 74% 80%; }
+  .g-pack figure { min-height: 26rem; }
+}
+@media (min-width: 56rem) and (max-width: 74rem) {
+  .g-deal-top { gap: 2.5rem; }
+  .g-pick button { min-width: 0; padding-inline: .85rem; }
+  .globe-ask { display: inline-block; line-height: 1.3; padding-block: .7rem; }
+  .globe-ask span { display: block; margin: 0; white-space: nowrap; }
+}

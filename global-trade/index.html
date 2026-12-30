@@ -20,126 +20,135 @@
 <!-- @header -->
 
 <main id="main" class="inner-main">
-  <section class="gt-hero on-green">
-    <div class="gt-hero-head">
-      <p class="kicker">Global trade</p>
-      <h1>From Indian fields to global markets</h1>
-      <p class="lead">We welcome enquiries from buyers and suppliers outside India.</p>
-    </div>
+  <div class="g-open" data-open>
+  <section class="g-hero">
+    <img class="g-photo" src="/stills/sea-wide.webp" alt="Illustrative aerial view of a container ship loading beside open sea" width="2560" height="1440" fetchpriority="high">
+    <h1>From Indian fields to global markets</h1>
+    <p>We welcome enquiries from buyers and suppliers outside India. Start with the commodity, the quantity and the port.</p>
+    <div class="g-acts"><a class="btn" href="/contact/?role=buy">Ask for a quote</a><a class="txt" href="/contact/?role=supply">Offer a supply</a></div>
+    <span class="g-note">Illustrative scene, not Gateway Exports assets.</span>
+  </section>
 
-    <div class="gt-directions">
-      <div class="gt-dir">
-        <h2>If you want to buy</h2>
-        <p>Send the commodity, quantity, destination port or city, and the specification your market requires.</p>
-        <ul>
-          <li>Commodity and specification</li>
-          <li>Quantity, with its unit</li>
-          <li>Destination port or city</li>
-          <li>Packing and labelling your market requires</li>
-          <li>When you need it</li>
-        </ul>
-        <a class="btn light" href="/contact/?role=buy">Send a buying enquiry</a>
+  <section class="globe" id="routes" data-globe>
+    <div class="globe-pin">
+      <div class="globe-words">
+        <h2>Where should it go?</h2>
+        <p class="globe-lead">Pick a region, then scroll to follow a ship from the Indian coast.</p>
+        <fieldset class="globe-picks">
+          <legend>Deliver to</legend>
+          <button type="button" data-region="southeast-asia" aria-pressed="true">Southeast Asia</button>
+          <button type="button" data-region="middle-east" aria-pressed="false">Middle East</button>
+          <button type="button" data-region="east-africa" aria-pressed="false">East Africa</button>
+          <button type="button" data-region="europe" aria-pressed="false">Europe</button>
+        </fieldset>
+        <ol class="globe-steps" aria-hidden="true">
+          <li data-globe-step>Loaded, with papers prepared</li>
+          <li data-globe-step>At sea</li>
+          <li data-globe-step>Arrived, ready for clearance</li>
+        </ol>
+        <a class="btn light globe-ask" data-globe-ask href="/contact/?role=buy&amp;region=southeast-asia">Ask for a quote: <span>Southeast Asia</span></a>
+        <p class="globe-note">Illustrative routes and regions, not Gateway Exports shipments or export destinations. Earth picture: NASA.</p>
       </div>
-
-      <div class="gt-dir">
-        <h2>If you want to supply</h2>
-        <p>Send the commodity, origin, available quantity and any inspection reports you already hold.</p>
-        <ul>
-          <li>Commodity and origin</li>
-          <li>Quantity available now</li>
-          <li>Crop year and current packing</li>
-          <li>Inspection reports you already hold</li>
-          <li>Where the goods are today</li>
-        </ul>
-        <a class="btn light" href="/contact/?role=supply">Offer a supply</a>
+      <div class="globe-cell" data-globe-cell aria-hidden="true">
+        <img src="/globe/still.webp" alt="" width="1200" height="900" loading="lazy">
+        <canvas></canvas><canvas></canvas>
       </div>
     </div>
   </section>
+  </div>
 
-  <section class="gt-diptych" aria-label="Illustrative port and shipping scenes">
-    <div class="gt-diptych-grid">
-      <figure data-reveal>
-        <div class="parallax-frame">
-          <img src="/stills/port.webp" alt="Illustrative scene of a container truck arriving under cranes at a container port" width="1600" height="900" fetchpriority="high" data-parallax>
-        </div>
-        <figcaption class="caption">Illustrative port arrival scene, not Gateway Exports assets.</figcaption>
-      </figure>
-      <figure data-reveal>
-        <div class="parallax-frame">
-          <img src="/stills/sea.webp" alt="Illustrative aerial view of a container ship loading beside open sea" width="1600" height="900" loading="lazy" data-parallax>
-        </div>
-        <figcaption class="caption">Illustrative sea freight scene, not a chartered vessel.</figcaption>
-      </figure>
-    </div>
-  </section>
-
-  <section class="gt-papers" id="papers">
-    <div class="gt-papers-intro" data-reveal>
-      <h2>What travels with a shipment</h2>
-      <p>Papers a bulk food shipment usually needs. The exact set depends on the commodity and the country it is going to.</p>
-    </div>
-
-    <table class="papers-table" data-reveal>
+  <section class="g-deal" id="terms" data-deal>
+    <div class="g-deal-top"><div>
+    <h2>See where the seller&rsquo;s part ends and yours begins</h2>
+    <p class="g-deal-lead">The delivery term in a contract settles who arranges each leg, who pays for it, and where the risk moves. Choose one to see it.</p>
+    </div><div>
+    <div class="g-pick" role="group" aria-label="Delivery term"><button type="button" aria-pressed="false">EXW</button><button type="button" aria-pressed="false">FCA</button><button type="button" aria-pressed="true">FOB</button><button type="button" aria-pressed="false">CFR</button><button type="button" aria-pressed="false">CIF</button><button type="button" aria-pressed="false">DAP</button></div>
+    <p class="g-say" aria-live="polite"><b>Free on board</b>The seller clears the goods for export and loads them on board at a named port. You arrange the sea freight, insurance and import.</p>
+    </div></div>
+    <div class="g-track"><p class="g-risk">Risk passes to you here</p><ol class="g-legs"><li data-who="seller"><strong>Road to the port</strong><span>Seller</span></li><li data-who="seller"><strong>Export clearance</strong><span>Seller</span></li><li data-who="seller"><strong>Loading on board</strong><span>Seller</span></li><li data-who="buyer"><strong>Sea freight</strong><span>You</span></li><li data-who="buyer"><strong>Insurance at sea</strong><span>You</span></li><li data-who="buyer"><strong>Import clearance and duty</strong><span>You</span></li><li data-who="buyer"><strong>Road to your address</strong><span>You</span></li></ol></div>
+    <details class="g-more"><summary><span>Compare all six terms side by side</span></summary>
+    <table class="papers-table terms-table">
       <thead>
         <tr>
-          <th scope="col">Document</th>
-          <th scope="col">What it does</th>
-          <th scope="col">Usually issued by</th>
+          <th scope="col">Term</th>
+          <th scope="col">The seller</th>
+          <th scope="col">The buyer</th>
         </tr>
       </thead>
       <tbody>
         <tr>
-          <th scope="row">Commercial invoice</th>
-          <td>States the goods, the price and the terms of sale</td>
-          <td>Seller</td>
+          <th scope="row">EXW <span>Ex works</span></th>
+          <td>Makes the goods available at a named place</td>
+          <td>Loads, clears for export, and arranges the whole journey</td>
         </tr>
         <tr>
-          <th scope="row">Packing list</th>
-          <td>Lists bags, weights and container contents</td>
-          <td>Seller</td>
+          <th scope="row">FCA <span>Free carrier</span></th>
+          <td>Clears for export and hands the goods to the buyer's carrier at a named place</td>
+          <td>Arranges main freight, insurance and import</td>
         </tr>
         <tr>
-          <th scope="row">Bill of lading</th>
-          <td>Receipt for the cargo and contract of carriage by sea</td>
-          <td>Shipping line</td>
+          <th scope="row">FOB <span>Free on board</span></th>
+          <td>Clears for export and loads the goods on board at a named port</td>
+          <td>Arranges sea freight, insurance and import</td>
         </tr>
         <tr>
-          <th scope="row">Certificate of origin</th>
-          <td>Shows where the goods were produced</td>
-          <td>Chamber or authorised agency</td>
+          <th scope="row">CFR <span>Cost and freight</span></th>
+          <td>As FOB, and also pays freight to the destination port</td>
+          <td>Carries the risk once goods are on board; arranges insurance and import</td>
         </tr>
         <tr>
-          <th scope="row">Phytosanitary certificate</th>
-          <td>Shows that plant products meet the importing country's plant health rules</td>
-          <td>Plant protection authority</td>
+          <th scope="row">CIF <span>Cost, insurance and freight</span></th>
+          <td>As CFR, and also buys at least minimum insurance cover for the buyer</td>
+          <td>Carries the risk once goods are on board; arranges import</td>
         </tr>
         <tr>
-          <th scope="row">Fumigation certificate</th>
-          <td>Records pest treatment of the cargo or container</td>
-          <td>Licensed fumigator</td>
+          <th scope="row">DAP <span>Delivered at place</span></th>
+          <td>Delivers to a named place, ready for unloading</td>
+          <td>Unloads, clears for import and pays duties</td>
         </tr>
       </tbody>
     </table>
 
-    <dl class="incoterms" data-reveal>
-      <div>
-        <dt>EXW</dt>
-        <dd>You collect from the seller's premises and arrange everything after that.</dd>
-      </div>
-      <div>
-        <dt>FOB</dt>
-        <dd>The seller delivers the goods on board the ship. You arrange the sea freight.</dd>
-      </div>
-      <div>
-        <dt>CIF</dt>
-        <dd>The seller pays freight and insurance to your port. Risk passes to you once the goods are on board.</dd>
-      </div>
-    </dl>
+    <p class="gt-aside">These are six of the Incoterms&reg; 2020 rules. FOB, CFR and CIF are written for goods loaded directly on to a ship. For cargo handed over at a container terminal, FCA is usually a better fit than FOB.</p></details>
   </section>
 
-  <section class="gt-note">
-    <p class="gt-note-copy">Import rules differ by country and commodity. We confirm what applies to your enquiry before making an offer.</p>
-    <a class="btn" href="/contact/?role=buy">Start an international enquiry</a>
+  <section class="g-pack" id="delivery">
+    <div class="g-pack-words">
+      <h2>Settle the packing before the price</h2>
+      <dl>
+        <div><dt>Bags or bulk</dt><dd>Woven polypropylene, jute or paper bags, big bags, or loose bulk. Ask what your unloading point can handle.</dd></div>
+        <div><dt>Marks and labels</dt><dd>Importing countries often set the language, origin, lot number and date format printed on the bag.</dd></div>
+        <div><dt>Moisture protection</dt><dd>Liners, desiccants and container condition matter for grain on a long sea passage.</dd></div>
+        <div><dt>Place and date</dt><dd>Name the exact port, terminal or address, and say if part shipments are acceptable.</dd></div>
+      </dl>
+    </div>
+    <figure><img class="g-photo" src="/stills/procurement.webp" alt="Illustrative warehouse with workers moving jute sacks beside tall stacks" width="1600" height="900" loading="lazy"><figcaption class="g-note">Illustrative scene, not Gateway Exports premises.</figcaption></figure>
+  </section>
+
+  <section class="g-papers" id="papers">
+    <div class="g-papers-head"><h2>What travels with a shipment</h2><p>Not every paper comes from the seller. Which ones apply, and who obtains them, depends on the commodity and the country, and is agreed for each order.</p></div>
+    <div class="g-groups">
+      <section><h3>Written by the seller</h3><dl><div><dt>Commercial invoice</dt><dd>States the goods, the price and the terms of sale.</dd></div><div><dt>Packing list</dt><dd>Lists bags, weights and container contents.</dd></div></dl></section>
+      <section><h3>Issued by the shipping line</h3><dl><div><dt>Bill of lading</dt><dd>Receipt for the cargo and contract of carriage by sea.</dd></div></dl></section>
+      <section><h3>Issued by an authority</h3><dl><div><dt>Certificate of origin</dt><dd>Shows where the goods were produced. It can also come from a chamber of commerce.</dd></div><div><dt>Phytosanitary certificate</dt><dd>Shows that plant products meet the importing country&rsquo;s plant health rules.</dd></div></dl></section>
+      <section><h3>Issued by a licensed fumigator</h3><dl><div><dt>Fumigation certificate</dt><dd>Records pest treatment of the cargo or container.</dd></div></dl></section>
+      <section><h3>And how the payment moves</h3><dl><div><dt>Advance payment</dt><dd>The buyer pays some or all of the price before the goods move.</dd></div><div><dt>Documents against payment</dt><dd>The buyer&rsquo;s bank releases the shipping documents once the buyer has paid.</dd></div><div><dt>Letter of credit</dt><dd>A bank undertakes to pay the seller when the documents match the terms it was opened on.</dd></div></dl></section>
+    </div>
+  </section>
+
+  <section class="g-road" id="domestic">
+    <img class="g-photo" src="/stills/road-wide.webp" alt="Illustrative scene of a container truck on a road beside paddy fields" width="2560" height="1440" loading="lazy">
+    <h2>Trade within India</h2>
+    <p>The same discipline, with lighter paperwork: specification first, then a written offer.</p>
+    <p>Say if you will collect or want delivery, give the unloading point, and agree where weight and quality are checked.</p>
+    <div class="g-acts"><a class="btn" href="/contact/?role=buy">Contact us</a></div>
+    <span class="g-note">Illustrative scene, not a Gateway Exports vehicle.</span>
+  </section>
+
+  <section class="g-close">
+    <h2>Check the rules<br>before you sign</h2>
+    <div><p>Export and import rules for food differ by country and commodity, and they change. Check them with us before you commit to a contract.</p>
+    <div class="g-acts"><a class="btn" href="/contact/?role=buy">Contact us</a><a class="txt" href="/contact/#faq">Read the buyer questions</a></div></div>
   </section>
 </main>
 

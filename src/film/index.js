@@ -18,7 +18,7 @@ const FOCUS = [0.62, 0.72, 0.78, 0.7, 0.4, 0.82, 0.5, 0.66];
 
 // Pictures, not video: on laptops with shared graphics, unpacking video while the page moves makes the screen stall.
 // Places are counted in pictures (0 to count - 1); a place between two pictures is worked out from how things move (painter.js).
-function createPlayer(canvas, { count, url, keep, focus, flow }) {
+function createPlayer(canvas, { count, url, keep, focus, flow, sharp }) {
   const painter = createPainter(canvas, flow), ctl = new AbortController();
   const blobs = new Array(count), maps = new Map(), busy = new Set();
   let at = 0, dir = 1, dead = false, drawn = -1, draws = 0, late = 0, open;
@@ -61,13 +61,13 @@ function createPlayer(canvas, { count, url, keep, focus, flow }) {
   return {
     ready,
     seek(i) { i = clamp(i, 0, count - 1); if (Math.abs(i - at) > 0.01) dir = i > at ? 1 : -1; at = i; draw(); tend(); },
-    resize(w, h) { const d = Math.min(devicePixelRatio || 1, 1.5, 1600 / Math.max(w, 1)); canvas.width = Math.round(w * d); canvas.height = Math.round(h * d); draw(true); },
+    resize(w, h) { const d = Math.min(devicePixelRatio || 1, sharp, 1600 / Math.max(w, 1)); canvas.width = Math.round(w * d); canvas.height = Math.round(h * d); draw(true); },
     info: () => ({ count, at, kind: painter.kind, loaded: blobs.filter(Boolean).length, decoded: maps.size, draws, late }),
     destroy() { dead = true; ctl.abort(); painter.destroy(); maps.forEach((b) => b.close()); maps.clear(); },
   };
 }
 
-export function mountFilm(root, { mode = pickMode(), base = 'film', data } = {}) {
+export function mountFilm(root, { mode = pickMode(), base = 'film', data, sharp = 1.5 } = {}) {
   const { clips, top, way, lengths } = data;
   const stage = root.querySelector('[data-stage]'), canvas = stage.querySelector('canvas');
   const chapters = [...root.querySelectorAll('[data-key]')];
@@ -84,7 +84,7 @@ export function mountFilm(root, { mode = pickMode(), base = 'film', data } = {})
   const frameAt = (p) => { const y = clamp(p) * (way.length - 1), i = Math.min(way.length - 2, Math.floor(y)); return way[i] + (way[i + 1] - way[i]) * (y - i); };
   const shotAt = (f) => { let k = clips - 1; while (starts[k] > f) k--; return Math.min(clips, k + (f - starts[k]) / (k === clips - 1 ? frames - starts[k] : lengths[k])); };
   const scrollFor = (x) => { let a = 0, b = 1; for (let n = 0; n < 30; n++) { const m = (a + b) / 2; if (shotAt(frameAt(m)) < x) a = m; else b = m; } return x <= 0 ? 0 : b; };
-  const player = createPlayer(canvas, { count, keep: lite ? 16 : 26, url: (i) => `${base}/${set}/${String(i).padStart(3, '0')}.avif`,
+  const player = createPlayer(canvas, { count, sharp, keep: lite ? 16 : 26, url: (i) => `${base}/${set}/${String(i).padStart(3, '0')}.avif`,
     flow: { url: `${base}/${set}.flow`, w: data.flow.w, h: data.flow.h, scale: data.flow.scale[set] },
     focus: (i) => { const x = shotAt(i * step), k = Math.min(clips - 1, Math.floor(x)); return FOCUS[k] + (FOCUS[k + 1] - FOCUS[k]) * (x - k); } });
   const on = (t, e, f) => { t.addEventListener(e, f, { passive: e === 'scroll' }); off.push(() => t.removeEventListener(e, f)); };

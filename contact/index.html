@@ -19,36 +19,30 @@
 <a class="skip" href="#main">Skip to the enquiry form</a>
 <!-- @header -->
 
-<main id="main" class="inner-main">
-  <section class="contact-wrap">
-    <aside class="contact-aside">
-      <p class="kicker">Contact us</p>
-      <h1>Bulk enquiry</h1>
-      <span class="gold-rule" aria-hidden="true"></span>
-      <p>For buyers and suppliers. Give us what you know now, and leave the rest blank.</p>
-      <ul class="contact-checklist" aria-label="Helpful details to include">
-        <li>Commodity and required specification</li>
-        <li>Quantity, with its unit</li>
-        <li>Delivery or supply location</li>
-        <li>Packing, labelling or tender schedule, if any</li>
-      </ul>
-      <!-- Direct email, WhatsApp and office address will be added in Step 5 once confirmed. -->
-      <div class="contact-aside-links">
-        <a class="txt" href="/products/">See the commodities</a>
-        <a class="txt" href="/global-trade/">International trade details</a>
-      </div>
-    </aside>
-
-    <div class="contact-sheet">
-      <div class="contact-sheet-head">
-        <h2>Enquiry details</h2>
-        <p>Required fields are commodity, company, your name and work email.</p>
-      </div>
+<main id="main" class="inner-main p-main">
+  <section class="p-contact">
+    <aside class="p-green"><div>
+      <h1>Contact us</h1>
+      <p>Tell us what you want to buy or sell. Fill in what you know now, and leave the rest blank.</p>
+      <h2>What happens next</h2>
+      <ol>
+        <li>We read your message and ask for anything missing.</li>
+        <li>We confirm whether we can supply, and to what specification.</li>
+        <li>We send a written offer. Nothing is agreed until both sides confirm it in writing.</li>
+      </ol>
+      <!-- Direct email, WhatsApp and office address will be added once confirmed. -->
+      <div class="g-acts"><a class="txt" href="#faq">Buyer questions</a><a class="txt" href="/products/">What to specify</a></div>
+    </div></aside>
+    <div class="p-form p-paper">
+      <h2>Your requirement</h2>
+      <p>Only commodity, company, contact person and business email are required.</p>
       <form data-enquiry novalidate>
         <fieldset class="role"><legend>I want to</legend>
           <label><input type="radio" name="role" value="buy" checked> Buy from Gateway</label>
           <label><input type="radio" name="role" value="supply"> Supply to Gateway</label>
+          <label><input type="radio" name="role" value="institution"> Buy for an institution</label>
         </fieldset>
+        <h3 class="form-part wide">The goods</h3>
         <div class="f"><label for="commodity">Commodity</label>
           <select id="commodity" name="commodity" required>
             <option value="">Choose one</option>
@@ -61,18 +55,58 @@
           </select>
           <p class="err" id="commodity-e"></p>
         </div>
-        <div class="f"><label for="quantity">Quantity, with unit <span>(optional)</span></label><input id="quantity" name="quantity" autocomplete="off"></div>
-        <div class="f"><label for="place"><span data-place>Delivery location</span> <span>(optional)</span></label><input id="place" name="place" autocomplete="off"></div>
-        <div class="f"><label for="company">Company</label><input id="company" name="company" autocomplete="organization" required><p class="err" id="company-e"></p></div>
-        <div class="f"><label for="name">Your name</label><input id="name" name="name" autocomplete="name" required><p class="err" id="name-e"></p></div>
-        <div class="f"><label for="email">Work email</label><input id="email" name="email" type="email" autocomplete="email" required><p class="err" id="email-e"></p></div>
-        <div class="f wide"><label for="message">Anything else <span>(optional)</span></label><textarea id="message" name="message" rows="5"></textarea></div>
+        <div class="f"><label for="quantity"><span data-label="Quantity, with unit" data-label-supply="Quantity available, with unit">Quantity, with unit</span> <span>(optional)</span></label><input id="quantity" name="quantity" autocomplete="off"></div>
+        <div class="f wide"><label for="specification"><span data-label="Required specification" data-label-supply="Specification and test reports held">Required specification</span> <span>(optional)</span></label><textarea id="specification" name="specification" rows="3" aria-describedby="specification-h"></textarea><p class="hint" id="specification-h">Variety, grade, moisture, brokens, crop year or any other limit.</p></div>
+        <div class="f"><label for="packaging"><span data-label="Packaging" data-label-supply="Current packing">Packaging</span> <span>(optional)</span></label><input id="packaging" name="packaging" autocomplete="off" aria-describedby="packaging-h"><p class="hint" id="packaging-h">Bag type, net weight and markings.</p></div>
+        <div class="f"><label for="place"><span data-place>Delivery location</span> <span>(optional)</span></label><input id="place" name="place" autocomplete="off" aria-describedby="place-h"><p class="hint" id="place-h">City or port, and country.</p></div>
+        <div class="f wide" data-only="institution" hidden><label for="tender">Tender reference and closing date <span>(optional)</span></label><input id="tender" name="tender" autocomplete="off"></div>
+        <h3 class="form-part wide">Your details</h3>
+        <div class="f"><label for="company"><span data-label="Company name" data-label-institution="Organisation name">Company name</span></label><input id="company" name="company" autocomplete="organization" required><p class="err" id="company-e"></p></div>
+        <div class="f"><label for="name">Contact person</label><input id="name" name="name" autocomplete="name" required><p class="err" id="name-e"></p></div>
+        <div class="f wide"><label for="email">Business email</label><input id="email" name="email" type="email" autocomplete="email" required><p class="err" id="email-e"></p></div>
+        <div class="f wide"><label for="message">Additional requirements <span>(optional)</span></label><textarea id="message" name="message" rows="4" aria-describedby="message-h"></textarea><p class="hint" id="message-h">Delivery dates, samples, inspection, documents or payment terms.</p></div>
         <div class="wide send">
-          <button class="btn" type="submit">Send enquiry</button>
+          <button class="btn" type="submit">Send message</button>
           <p class="form-privacy">We use these details only to answer your enquiry.</p>
           <p class="note" role="status" tabindex="-1"></p>
         </div>
       </form>
+    </div>
+  </section>
+
+  <section class="faq" id="faq">
+    <div class="faq-head">
+      <h2>Buyer questions</h2>
+    </div>
+    <div class="faq-list">
+      <details open>
+        <summary>How do I request a quotation?</summary>
+        <p>Use the form on this page. Commodity, quantity and destination are enough to start, and a specification makes the first answer more useful. We reply to the email address you give.</p>
+      </details>
+      <details>
+        <summary>Is there a minimum order quantity?</summary>
+        <p>We trade in bulk and have not published one fixed minimum. What is practical depends on the commodity, the packing and the destination. Tell us the quantity you need and we will say if it can work.</p>
+      </details>
+      <details>
+        <summary>Can you send product specifications?</summary>
+        <p>Specifications are agreed for each order, so this site does not list fixed ones. Send the sheet you buy to. If you do not have one, tell us the end use and the <a href="/products/">points for that commodity</a>.</p>
+      </details>
+      <details>
+        <summary>Can I ask for a sample?</summary>
+        <p>Yes, you can ask in your enquiry. Whether a sample is available, its size, and who pays for it and the courier are confirmed for each case.</p>
+      </details>
+      <details>
+        <summary>What packaging can I ask for?</summary>
+        <p>Tell us the bag material, net weight, and any private label or legal marking you need. We confirm in the offer what can be done and how it affects the price.</p>
+      </details>
+      <details>
+        <summary>Which trade documents will I receive?</summary>
+        <p>That depends on the goods, the destination and the delivery term. The list, and who obtains each paper, is agreed before the contract. Our <a href="/global-trade/#papers">guide to shipping papers</a> explains the common ones.</p>
+      </details>
+      <details>
+        <summary>Who arranges delivery?</summary>
+        <p>The delivery term decides. You can collect, or ask for a price that includes freight. Dates and responsibilities are written into the contract. See <a href="/global-trade/#terms">commercial terms</a>.</p>
+      </details>
     </div>
   </section>
 </main>

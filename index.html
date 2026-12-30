@@ -16,7 +16,7 @@
 <link rel="apple-touch-icon" href="/brand/apple-touch-icon.png">
 </head>
 <body>
-<a class="skip" href="#enquire">Skip to the enquiry form</a>
+<a class="skip" href="#enquire">Skip to the contact form</a>
 <!-- @header -->
 
 <main id="top">
@@ -28,13 +28,13 @@
         j.dataset.mode = q === 'film' || q === 'static' ? q : calm ? 'static' : 'film';
       })(document.currentScript.parentNode);
     </script>
-    <div class="stage" data-stage aria-hidden="true"><img class="poster" src="/film/poster.webp" alt="" width="1600" height="900" fetchpriority="high"><canvas></canvas></div>
+    <div class="stage" data-stage aria-hidden="true"><picture><source media="(orientation: portrait) and (max-width: 599px)" srcset="/film-phone/poster.webp" width="756" height="1344"><img class="poster" src="/film/poster.webp" alt="" width="1600" height="900" fetchpriority="high"></picture><canvas></canvas></div>
 
     <section class="shot open" id="start" data-key="0 0.55" data-tone="day">
       <div class="copy">
         <h1>Connecting Agricultural Markets. Delivering Reliable Trade.</h1>
         <p>Gateway Exports trades agricultural commodities in bulk from India, for domestic and international buyers.</p>
-        <p class="acts"><a class="btn" href="#enquire">Send a bulk enquiry</a><a class="txt" href="#commodities">See the commodities</a></p>
+        <p class="acts"><a class="btn" href="#enquire">Contact us</a><a class="txt" href="#commodities">See the commodities</a></p>
       </div>
       <img class="still" src="/stills/fields.webp" alt="Illustrative aerial view of paddy fields, palms and hills in early morning mist" width="1600" height="900" loading="lazy">
     </section>
@@ -79,7 +79,7 @@
       <div class="copy">
         <h2>Where should the next load go?</h2>
         <p>Start with a commodity, a quantity and a destination.</p>
-        <p class="acts"><a class="btn" href="#enquire">Send a bulk enquiry</a></p>
+        <p class="acts"><a class="btn" href="#enquire">Contact us</a></p>
       </div>
       <img class="still" src="/stills/sea.webp" alt="Illustrative aerial view of a container ship loading at a port beside open sea" width="1600" height="900" loading="lazy">
     </section>
@@ -92,15 +92,25 @@
         <h2>Dedicated to bulk agricultural commodity trading.</h2>
       </div>
       <div class="mono-about-copy">
-        <p>Gateway Exports is an Indian business-to-business agricultural commodity trading enterprise, established in 2021. We source and supply pulses, grains and essential groceries in volume for wholesalers, processors, institutions and international buyers—working alongside independent producers, processors and logistics partners.</p>
+        <p>Gateway Exports is an Indian business-to-business trading company, established in 2021. We source and supply pulses, grains and essential groceries in volume.</p>
+        <p>We are traders, not manufacturers. Growing, processing and carriage are done by independent producers, processors and logistics partners. Our work is the trade between them and you.</p>
         <a class="mono-link" href="/about/">More about Gateway Exports <span aria-hidden="true">&rarr;</span></a>
       </div>
     </div>
-    <dl class="mono-facts" data-reveal>
-      <div><dt>Established</dt><dd>2021, India</dd></div>
-      <div><dt>Core focus</dt><dd>Pulses, rice, maize and grocery staples in bulk</dd></div>
-      <div><dt>Trade network</dt><dd>Independent producers, processors and carriers</dd></div>
-    </dl>
+    <div class="mono-about-body">
+      <figure data-reveal>
+        <div class="parallax-frame">
+          <img src="/stills/harvest.webp" alt="Illustrative scene of farm workers gathering paddy beside a field path" width="1600" height="900" loading="lazy" data-parallax>
+        </div>
+        <figcaption class="mono-caption">Illustrative scene, not Gateway Exports operations.</figcaption>
+      </figure>
+      <dl class="mono-facts" data-reveal>
+        <div><dt>Established</dt><dd>2021, India</dd></div>
+        <div><dt>Core focus</dt><dd>Pulses, rice, maize and grocery staples in bulk</dd></div>
+        <div><dt>Open to enquiries from</dt><dd>Wholesalers, processors, institutions and importers</dd></div>
+        <div><dt>Trade network</dt><dd>Independent producers, processors and carriers</dd></div>
+      </dl>
+    </div>
   </section>
 
   <section class="mono-commodities" id="products">
@@ -125,14 +135,14 @@
         <li>
           <a href="/products/#rice">
             <span class="idx">01</span>
-            <span class="lbl"><strong>Rice</strong><small>Wholesale, institutional and international buyers</small></span>
+            <span class="lbl"><strong>Rice</strong><small>Raw, steamed or parboiled, by variety and brokens</small></span>
             <span class="arr" aria-hidden="true">&rarr;</span>
           </a>
         </li>
         <li>
           <a href="/products/#chana-dal">
             <span class="idx">02</span>
-            <span class="lbl"><strong>Chana dal</strong><small>Split and skinned desi chickpea</small></span>
+            <span class="lbl"><strong>Chana dal</strong><small>Split and skinned desi chickpea, for cooking or milling</small></span>
             <span class="arr" aria-hidden="true">&rarr;</span>
           </a>
         </li>
@@ -146,14 +156,14 @@
         <li>
           <a href="/products/#maize">
             <span class="idx">04</span>
-            <span class="lbl"><strong>Maize</strong><small>Food, animal feed and starch buyers</small></span>
+            <span class="lbl"><strong>Maize</strong><small>Food, animal feed and starch use</small></span>
             <span class="arr" aria-hidden="true">&rarr;</span>
           </a>
         </li>
         <li>
           <a href="/products/#essential-groceries">
             <span class="idx">05</span>
-            <span class="lbl"><strong>Essential groceries</strong><small>Everyday staples supplied in volume</small></span>
+            <span class="lbl"><strong>Essential groceries</strong><small>Mixed requirement lists in one enquiry</small></span>
             <span class="arr" aria-hidden="true">&rarr;</span>
           </a>
         </li>
@@ -165,28 +175,28 @@
         <a href="/products/#rice">
           <figure><img src="/stills/rice.webp" alt="Long white rice grains spilling from a jute sack" width="800" height="1000" loading="lazy"></figure>
           <h3>Rice</h3>
-          <p>Raw, steamed and parboiled enquiries.</p>
+          <p>For wholesale, catering and packing.</p>
         </a>
       </li>
       <li data-reveal>
         <a href="/products/#chana-dal">
           <figure><img src="/stills/chana.webp" alt="Split yellow chana dal" width="800" height="1000" loading="lazy"></figure>
           <h3>Chana dal</h3>
-          <p>Retail packing, catering and processing.</p>
+          <p>For retail packs, kitchens and besan milling.</p>
         </a>
       </li>
       <li data-reveal>
         <a href="/products/#pulses">
           <figure><img src="/stills/moong.webp" alt="Whole green moong beans" width="800" height="1000" loading="lazy"></figure>
           <h3>Pulses</h3>
-          <p>Whole, split, or split and skinned.</p>
+          <p>For wholesale, packing and food production.</p>
         </a>
       </li>
       <li data-reveal>
         <a href="/products/#maize">
           <figure><img src="/stills/maize.webp" alt="Yellow maize kernels" width="800" height="1000" loading="lazy"></figure>
           <h3>Maize</h3>
-          <p>Graded against intended end use.</p>
+          <p>Specified by what it will be used for.</p>
         </a>
       </li>
     </ul>
@@ -197,12 +207,12 @@
     </div>
   </section>
 
-  <section class="mono-business on-green" id="business">
+  <section class="mono-business on-green" id="ways">
     <div class="mono-biz-grid">
       <div class="mono-biz-aside" data-reveal>
         <p class="mono-kicker">Our business</p>
         <h2>Built for commercial volume</h2>
-        <p class="mono-biz-lead">Three ways businesses, institutions and bulk buyers work with Gateway Exports.</p>
+        <p class="mono-biz-lead">Three ways businesses and institutions work with Gateway Exports. In each one, the requirement is written down first and the offer answers it.</p>
         <figure class="mono-biz-media">
           <!-- Future optional photo slot #3: unbranded light-filled bulk jute-sack storage detail -->
           <div class="parallax-frame">
@@ -236,12 +246,27 @@
             <p>Volume supply for public bodies, cooperatives and organisations buying against a tender, a schedule or a standing requirement.</p>
             <div class="mono-inline-links">
               <a class="mono-link light" href="/business/#institutional">Institutional supply <span aria-hidden="true">&rarr;</span></a>
-              <a class="mono-link light" href="/partnerships/">Institutional enquiries <span aria-hidden="true">&rarr;</span></a>
+              <a class="mono-link light" href="/partnerships/">Supply for institutions <span aria-hidden="true">&rarr;</span></a>
             </div>
           </div>
         </li>
       </ol>
     </div>
+  </section>
+
+  <section class="mono-quality" id="quality">
+    <div class="mono-quality-head" data-reveal>
+      <p class="mono-kicker">Quality approach</p>
+      <h2>Quality is agreed before it is shipped</h2>
+      <p>Two lots of the same commodity can suit very different buyers. We ask for your limits first, so the offer, the contract and the checks all refer to the same specification.</p>
+      <a class="mono-link" href="/products/">See what to specify for each commodity <span aria-hidden="true">&rarr;</span></a>
+    </div>
+    <dl class="mono-quality-list" data-reveal>
+      <div><dt>Specification</dt><dd>Variety or type, moisture, brokens, foreign matter and any other limit your use or market sets.</dd></div>
+      <div><dt>Sample</dt><dd>If you need to see the goods before ordering, say so in your enquiry. Terms are agreed case by case.</dd></div>
+      <div><dt>Checks</dt><dd>Who inspects, where, and against which method. An independent inspector can be named in the contract.</dd></div>
+      <div><dt>Packing</dt><dd>Bag material, net weight, markings and labelling, settled with the price because they affect it.</dd></div>
+    </dl>
   </section>
 
   <section class="mono-trade" id="trade">
@@ -255,19 +280,25 @@
 
       <div class="mono-trade-body" data-reveal>
         <p class="mono-kicker">Domestic &amp; global trade</p>
-        <h2>Two directions, one desk</h2>
+        <h2>One desk for buyers and suppliers</h2>
         <p class="mono-trade-intro">We welcome enquiries across India and from importers, distributors and suppliers outside India.</p>
+        <a class="mono-link mono-trade-globe" href="/global-trade/#routes">Explore global trade <span aria-hidden="true">&rarr;</span></a>
 
         <div class="mono-ways">
           <div>
             <h3>Buying from India</h3>
             <p>For importers, wholesalers, food processors and institutions seeking bulk supply.</p>
-            <a class="mono-link" href="#enquire" data-role="buy">Send a buying enquiry <span aria-hidden="true">&rarr;</span></a>
+            <a class="mono-link" href="#enquire" data-role="buy">Ask for a quote <span aria-hidden="true">&rarr;</span></a>
           </div>
           <div>
             <h3>Supplying to Gateway</h3>
             <p>For producers, processors and exporters with commercial stock ready to offer.</p>
             <a class="mono-link" href="#enquire" data-role="supply">Offer a supply <span aria-hidden="true">&rarr;</span></a>
+          </div>
+          <div>
+            <h3>Buying for an institution</h3>
+            <p>For procurement teams working to a tender, a schedule or a standing requirement.</p>
+            <a class="mono-link" href="/contact/?role=institution">Send an institutional requirement <span aria-hidden="true">&rarr;</span></a>
           </div>
         </div>
       </div>
@@ -333,7 +364,7 @@
         <div class="voyage-copy" data-voyage-say="0.8 9">
           <h2>Every journey has a destination.</h2>
           <p>Let&rsquo;s get your business there.</p>
-          <p class="acts"><a class="btn" href="#enquire">Send a bulk enquiry</a></p>
+          <p class="acts"><a class="btn" href="#enquire">Contact us</a></p>
         </div>
       </div>
     </section>
@@ -347,14 +378,15 @@
   <section class="mono-enquire" id="enquire">
     <div class="mono-enquire-aside" data-reveal>
       <p class="mono-kicker">Buyer &amp; supplier enquiries</p>
-      <h2>Start a bulk enquiry</h2>
+      <h2>Contact us</h2>
       <p>For buyers and suppliers. Give us what you know now, and leave the rest blank.</p>
       <ul class="mono-enquire-list">
         <li>Commodity and required specification</li>
         <li>Quantity, with its unit</li>
         <li>Delivery or supply location</li>
       </ul>
-      <a class="mono-link" href="/contact/">Open dedicated enquiry page <span aria-hidden="true">&rarr;</span></a>
+      <a class="mono-link" href="/contact/">Open the full quotation form <span aria-hidden="true">&rarr;</span></a>
+      <a class="mono-link" href="/contact/#faq">Read the buyer questions <span aria-hidden="true">&rarr;</span></a>
     </div>
     <div class="mono-enquire-sheet" data-reveal>
       <form novalidate>
@@ -371,7 +403,7 @@
         <div class="f"><label for="email">Work email</label><input id="email" name="email" type="email" autocomplete="email" required><p class="err" id="email-e"></p></div>
         <div class="f wide"><label for="message">Anything else <span>(optional)</span></label><textarea id="message" name="message" rows="4"></textarea></div>
         <div class="wide send">
-          <button class="btn" type="submit">Send enquiry</button>
+          <button class="btn" type="submit">Send message</button>
           <p class="form-privacy">We use these details only to answer your enquiry.</p>
           <p class="note" role="status" tabindex="-1"></p>
         </div>

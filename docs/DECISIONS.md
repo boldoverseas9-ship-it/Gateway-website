@@ -15,3 +15,18 @@
 Needs Gateway's confirmation before launch: the five steps in "How an order moves", the wording for suppliers, and Bharat Dal.
 
 Still open: launch of any claim listed under "Held back" in `content/PAGES.md`.
+
+## Corporate content, 2026-12-30
+
+Visual baseline stays at commit `6d05688`. New sections reuse its colours, type and dividers.
+
+Written by us and awaiting Gateway's confirmation before launch:
+
+- The four handling areas on Our business, and who instructs producers, processors and carriers.
+- Quality approach on the homepage: samples, inspection and naming an independent inspector.
+- Buyer questions on the contact page: minimum quantity, samples, packaging, freight-inclusive prices.
+- "A good trade leaves nothing to assume" and the wording around it on About.
+
+Company credentials: rows for legal name, GSTIN, IEC, other registrations, office and financial information are ready inside a comment in `about/index.html`. Publish a row only with a document behind it.
+
+Shipping papers, Incoterms and payment methods are general explanations, not a list of Gateway services.

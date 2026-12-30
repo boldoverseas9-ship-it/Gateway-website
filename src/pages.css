@@ -1,0 +1,108 @@
+/* Products, Our business, About, Partnerships and Contact.
+   One opening photograph, then green and ivory sections that meet on clean edges. */
+.p-green, .p-paper, .p-ivory { --soft: var(--ink-2); --mark: var(--gold-ink); }
+.p-ivory { background: var(--ivory); }
+.p-paper { background: var(--paper); }
+.p-green { --soft: rgb(245 241 231 / .84); --mark: var(--gold-soft); background: var(--green); color: var(--ivory); }
+[class*="p-"][id] { scroll-margin-top: var(--bar); }
+.p-main h2 { font-size: clamp(2.25rem, 4.2vw, 4rem); line-height: 1.02; }
+.p-main h2 + p, .p-lead { margin-top: 1.25rem; max-width: 36rem; font-size: 1.2rem; line-height: 1.5; color: var(--soft); text-wrap: pretty; }
+
+/* ---- the opening photograph */
+.p-open { position: relative; }
+.p-open h1 { font-size: clamp(2.75rem, 5.6vw, 5.5rem); line-height: 1; max-width: 12ch; }
+.p-open p { margin-top: 1.5rem; max-width: 25rem; font-size: 1.25rem; text-wrap: pretty; }
+.p-open img { display: block; width: 100%; height: auto; object-fit: cover; }
+.p-jump { display: flex; flex-wrap: wrap; max-width: 25rem; gap: .35rem 1.75rem; margin-top: 2rem; }
+.p-jump a { padding: .6rem 0; font-weight: 600; text-underline-offset: .35em; text-decoration-thickness: 1px; }
+@media (min-width: 56rem) {
+  .p-open { isolation: isolate; min-height: min(calc(100svh - var(--bar)), 62vw); display: grid; align-content: center; padding: 4rem var(--side) 5rem; overflow: hidden; }
+  .p-open img { position: absolute; inset: 0; z-index: -2; height: 100%; }
+  .p-open.p-green::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgb(16 28 22 / .82), rgb(16 28 22 / .6) 36%, transparent 66%); }
+}
+@media (max-width: 55.99rem) {
+  .p-open-words { padding: 3rem var(--side) 2.75rem; }
+  .p-open img { aspect-ratio: 5 / 4; }
+}
+@media (min-width: 56rem) and (max-width: 74rem) { .p-open p, .p-jump { max-width: 19rem; } }
+@media (min-width: 110rem) { .p-open h1 { font-size: 6.25rem; } }
+
+/* ---- about: the title on ivory, the fields framed beneath it */
+.about-hero { padding: clamp(3.5rem, 7vw, 6rem) var(--side) clamp(2rem, 4vw, 3.25rem); display: grid; gap: 1.25rem; }
+.about-hero h1 { max-width: 22ch; }
+.about-panorama { padding: 0 var(--side); }
+.about-panorama .parallax-frame { aspect-ratio: 16 / 9; }
+@media (min-width: 60rem) { .about-panorama .parallax-frame { aspect-ratio: 21 / 9; } }
+
+/* ---- a photograph to the edge of the screen, words beside it */
+.p-split { display: grid; }
+.p-split figure { position: relative; min-height: 24rem; }
+.p-split img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.p-split figure .g-note { right: 1rem; }
+.p-words { padding: clamp(3.25rem, 6vw, 6rem) var(--gutter); align-self: center; }
+.p-facts { display: grid; gap: 1.6rem 2.5rem; margin-top: 2.25rem; }
+.p-facts dt { font-size: 1.2rem; font-weight: 600; line-height: 1.25; }
+.p-facts dd { margin-top: .25rem; color: var(--soft); text-wrap: pretty; }
+.p-main .g-acts { margin-top: 2.25rem; }
+@media (min-width: 40rem) {
+  .p-facts.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .p-facts.two > :last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
+@media (min-width: 56rem) {
+  .p-split { grid-template-columns: minmax(0, 10fr) minmax(0, 12fr); min-height: min(52rem, 92svh); }
+  .p-split.flip { grid-template-columns: minmax(0, 12fr) minmax(0, 10fr); }
+  .p-split.flip.whole { grid-template-columns: minmax(0, 9fr) minmax(0, 13fr); min-height: max(36rem, 50vw); }
+  .p-split.flip figure { order: 2; }
+  .p-words { padding-left: clamp(2.5rem, 5vw, 5.5rem); padding-right: var(--side); }
+  .p-split.flip .p-words { padding-left: var(--side); padding-right: clamp(2.5rem, 5vw, 5.5rem); }
+}
+
+/* ---- words only */
+.p-text { padding: clamp(4.5rem, 8vw, 8rem) var(--side); }
+.p-text > h2, .p-text-head h2 { max-width: 17ch; }
+.p-grid { display: grid; gap: clamp(2.25rem, 4vw, 3.5rem) clamp(2.5rem, 6vw, 6rem); margin-top: clamp(2.5rem, 5vw, 4rem); }
+.p-grid h3 { font-size: clamp(1.5rem, 2.1vw, 1.9rem); }
+.p-grid p { margin-top: .6rem; max-width: 33rem; font-size: 1.125rem; color: var(--soft); text-wrap: pretty; }
+.p-grid b { font-weight: 600; color: var(--mark); }
+.p-grid .txt { font-weight: 600; margin-top: .4rem; }
+@media (min-width: 48rem) {
+  .p-grid.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .p-grid.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (min-width: 56rem) {
+  .p-side { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 3rem clamp(3rem, 8vw, 8rem); align-items: start; }
+  .p-side .p-facts, .p-side .p-list { margin-top: .5rem; }
+}
+@media (max-width: 55.99rem) { .p-side > :first-child { margin-bottom: 2rem; } .p-side .p-list, .p-side .p-facts { margin-top: 0; } }
+.p-say { display: grid; gap: 1.5rem; max-width: 44rem; font-size: clamp(1.2rem, 1.6vw, 1.45rem); line-height: 1.5; text-wrap: pretty; }
+.p-list { display: grid; gap: 1.1rem; margin-top: 2rem; font-size: clamp(1.3rem, 1.9vw, 1.7rem); line-height: 1.25; font-weight: 520; font-stretch: 94%; }
+.p-record { display: grid; gap: 1.4rem; }
+.p-record dt { color: var(--soft); }
+.p-record dd { font-size: clamp(1.25rem, 1.7vw, 1.5rem); line-height: 1.3; font-weight: 520; font-stretch: 94%; text-wrap: pretty; }
+/* a real sequence, so it is counted */
+.p-steps { counter-reset: s; }
+.p-steps li { counter-increment: s; }
+.p-steps li::before { content: counter(s); display: block; font-size: clamp(2.75rem, 4.5vw, 4.25rem); font-weight: 480; line-height: 1; color: var(--mark); }
+.p-steps li p { margin-top: 1rem; font-size: 1.25rem; line-height: 1.4; color: inherit; }
+
+/* ---- contact: who we are on green, the form on white */
+.p-contact { display: grid; }
+.p-contact aside { padding: clamp(3rem, 6vw, 5.5rem) var(--gutter); }
+.p-contact h1 { font-size: clamp(2.75rem, 5vw, 5rem); line-height: 1; }
+.p-contact aside > div > p { margin-top: 1.25rem; max-width: 26rem; font-size: 1.2rem; color: var(--soft); }
+.p-contact aside h2 { margin-top: 2.75rem; font-size: 1.5rem; }
+.p-contact ol { display: grid; gap: 1rem; margin-top: 1.1rem; counter-reset: s; }
+.p-contact ol li { display: grid; grid-template-columns: 2rem minmax(0, 1fr); max-width: 27rem; counter-increment: s; color: var(--soft); }
+.p-contact ol li::before { content: counter(s); font-weight: 600; color: var(--mark); }
+.p-contact .g-acts { gap: .25rem 1.75rem; }
+.p-form { padding: clamp(3rem, 6vw, 5.5rem) var(--gutter); }
+.p-form > h2 { font-size: clamp(1.9rem, 2.8vw, 2.6rem); }
+.p-form > p { margin: .6rem 0 2.25rem; font-size: 1.1rem; color: var(--soft); }
+.p-form .f input, .p-form .f select, .p-form textarea { background: #fffdf8; }
+.p-form .form-part { border: 0; padding: 0; font-size: 1.5rem; }
+@media (min-width: 60rem) {
+  .p-contact { grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); }
+  .p-contact aside { padding-left: var(--side); padding-right: clamp(2rem, 4vw, 4rem); }
+  .p-contact aside > div { position: sticky; top: calc(var(--bar) + clamp(2rem, 5vw, 4rem)); }
+  .p-form { padding-left: clamp(2.5rem, 5vw, 5.5rem); padding-right: var(--side); }
+}

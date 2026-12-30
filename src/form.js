@@ -7,6 +7,14 @@ const COMMODITY_SLUGS = {
   multiple: 'More than one',
 };
 
+// Regions a visitor can pick on the globe at /global-trade/
+const REGIONS = {
+  'southeast-asia': 'Southeast Asia',
+  'middle-east': 'Middle East',
+  'east-africa': 'East Africa',
+  europe: 'Europe',
+};
+
 export function initEnquiryForm(form) {
   if (!form) return;
   const note = form.querySelector('.note');
@@ -14,7 +22,7 @@ export function initEnquiryForm(form) {
   const messages = {
     commodity: 'Choose a commodity.',
     company: 'Enter your company name.',
-    name: 'Enter your name.',
+    name: 'Enter the name of the person we should reply to.',
     email: 'Enter an email address we can reply to, like name@company.com.',
   };
 
@@ -30,7 +38,13 @@ export function initEnquiryForm(form) {
 
   const syncPlace = () => {
     if (!placeLabel || !form.role) return;
-    placeLabel.textContent = form.role.value === 'supply' ? 'Supply location' : 'Delivery location';
+    const role = form.role.value;
+    placeLabel.textContent = role === 'supply' ? 'Supply location' : 'Delivery location';
+    // The full form words some labels for the kind of enquiry, and shows a tender field to institutions.
+    form.querySelectorAll('[data-label]').forEach((el) => {
+      el.textContent = el.getAttribute(`data-label-${role}`) || el.dataset.label;
+    });
+    form.querySelectorAll('[data-only]').forEach((el) => { el.hidden = el.dataset.only !== role; });
   };
 
   const required = [...form.querySelectorAll('[required]')];
@@ -61,7 +75,7 @@ export function initEnquiryForm(form) {
   // Pre-fill from URL parameters (used by /products/ and /global-trade/ links)
   const params = new URLSearchParams(location.search);
   const qRole = params.get('role');
-  if (qRole === 'buy' || qRole === 'supply') {
+  if (['buy', 'supply', 'institution'].includes(qRole)) {
     const radio = form.querySelector(`input[name="role"][value="${qRole}"]`);
     if (radio) radio.checked = true;
   }
@@ -72,6 +86,12 @@ export function initEnquiryForm(form) {
       (opt) => opt.value.toLowerCase() === mapped.toLowerCase() || opt.textContent.toLowerCase() === mapped.toLowerCase()
     );
     if (match) form.commodity.value = match.value || match.textContent;
+  }
+  const region = Object.hasOwn(REGIONS, params.get('region') || '') ? REGIONS[params.get('region')] : '';
+  if (region && form.place && !form.place.value) {
+    form.place.value = region;
+    const hint = document.getElementById('place-h');
+    if (hint) hint.textContent = `You picked ${region}. Add the city or port, and the country.`;
   }
   syncPlace();
 

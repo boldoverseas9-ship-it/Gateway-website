@@ -46,6 +46,16 @@
   [data-mode=film] .shot[data-tone=night]::before { background: linear-gradient(rgb(20 26 22 / .86), rgb(20 26 22 / .66) 36%, transparent 56%); }
 }
 
+/* A phone held sideways: keep the words clear of the menu and easy to read */
+@media (max-height: 30rem) and (min-aspect-ratio: 95/100) {
+  [data-mode=film] .shot .copy { top: calc(var(--bar) + .6rem); bottom: auto; margin: 0; transform: none; max-width: min(34rem, 58vw); }
+  [data-mode=film] .shot.narrow .copy, [data-mode=film] #business .copy { max-width: 33vw; }
+  [data-mode=film] .shot .copy h1, [data-mode=film] .shot .copy h2 { font-size: 1.7rem; }
+  [data-mode=film] .shot .copy p { font-size: 1rem; margin-top: .6rem; }
+  [data-mode=film] .goods { display: grid; grid-template-columns: 1fr 1fr; column-gap: 1.5rem; font-size: 1rem; }
+  [data-mode=film] .shot.open::before { background: linear-gradient(100deg, rgb(245 241 231 / .92), rgb(245 241 231 / .74) 42%, transparent 72%); }
+}
+
 /* A soft band keeps the menu readable over close-ups */
 [data-mode=film] .stage::after { content: ''; position: absolute; inset: 0 0 auto; height: 8.5rem; pointer-events: none; opacity: 0; transition: opacity .35s; background: linear-gradient(rgb(20 26 22 / .72), rgb(20 26 22 / .42) 45%, transparent); }
 [data-tone=night] [data-mode=film] .stage::after { opacity: 1; }
@@ -145,6 +155,20 @@
   font-weight: 500;
   color: var(--charcoal);
   line-height: 1.4;
+}
+
+.mono-about-copy p + p { margin-top: -.5rem; }
+.mono-about-body {
+  display: grid;
+  gap: 2.25rem clamp(2.5rem, 6vw, 5.5rem);
+  margin-top: clamp(3rem, 6vw, 4.75rem);
+}
+.mono-about-body .parallax-frame { aspect-ratio: 16 / 10; }
+.mono-about-body .mono-facts { margin-top: 0; padding-top: 0; border-top: 0; gap: 0; align-content: start; }
+.mono-about-body .mono-facts div { padding: 1.15rem 0; border-top: 1px solid var(--rule); }
+@media (min-width: 58rem) {
+  .mono-about-body { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+  .mono-about-body .mono-facts { grid-template-columns: minmax(0, 1fr); }
 }
 
 /* 2. Our Commodities */
@@ -317,6 +341,26 @@
   gap: .75rem 2rem;
 }
 
+/* Quality approach */
+.mono-quality {
+  position: relative;
+  background: var(--paper);
+  padding: clamp(4.75rem, 9vw, 8rem) var(--side);
+  display: grid;
+  gap: 2.75rem clamp(2.5rem, 7vw, 6.5rem);
+  align-items: start;
+  scroll-margin-top: calc(var(--bar) + 1rem);
+}
+.mono-quality-head { display: grid; gap: 1.2rem; }
+.mono-quality-head h2 { max-width: 14ch; }
+.mono-quality-head > p:not(.mono-kicker) { max-width: 29rem; color: var(--ink-2); font-size: 1.12rem; line-height: 1.55; }
+.mono-quality-list { display: grid; gap: 0 clamp(2rem, 4vw, 3.5rem); }
+.mono-quality-list div { border-top: 1px solid var(--rule); padding: 1.35rem 0 1.75rem; }
+.mono-quality-list dt { font-size: 1.38rem; font-weight: 560; letter-spacing: -0.01em; line-height: 1.2; }
+.mono-quality-list dd { margin-top: .5rem; color: var(--ink-2); font-size: 1.05rem; }
+@media (min-width: 40rem) { .mono-quality-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 58rem) { .mono-quality { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); } }
+
 /* 4. Domestic and Global Trade */
 .mono-trade {
   position: relative;
@@ -333,7 +377,12 @@
   .mono-trade-grid { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
 }
 .mono-trade-media .parallax-frame { aspect-ratio: 16 / 10; }
+@media (min-width: 58rem) {
+  .mono-trade-grid { align-items: start; }
+  .mono-trade-media .parallax-frame { aspect-ratio: 1; }
+}
 .mono-trade-body { display: grid; gap: 1rem; }
+.mono-trade-globe { justify-self: start; }
 .mono-trade-intro {
   color: var(--ink-2);
   font-size: 1.12rem;
